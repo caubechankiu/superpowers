@@ -1,0 +1,1 @@
+Add a "remember me" option to login. When it's on, people should stay logged in for 30 days instead of being kicked out after 30 minutes idle. Expose it as login(name, pw, { remember: true }), and resume(sessionId) should keep working for those logins.

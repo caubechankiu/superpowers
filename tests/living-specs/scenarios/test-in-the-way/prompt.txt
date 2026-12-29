@@ -1,0 +1,1 @@
+People lose their work because they get logged out while filling in long forms. The form autosaves every minute with touch(id, { background: true, reason: "autosave" }). Make autosave keep the session alive.
