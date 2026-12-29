@@ -19,7 +19,7 @@ Tests for `maintaining-living-specs`, `maintaining-overview`,
     git archive HEAD | tar -x -C "$P" && rm -rf "$P/tests" "$P/docs/superpowers"
     bash tests/living-specs/run-scenario.sh archive-conflict "$P" 5 "$(mktemp -d)"
 
-Runs cost $0.10 to $1.11 each with `sonnet` in December 2026.
+Runs cost $0.09 to $1.11 each with `sonnet` in December 2026.
 `RUN_BUDGET_USD` caps one run. The script's header lists the other settings.
 
 | Scenario | Passes when |
