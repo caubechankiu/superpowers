@@ -1,0 +1,1 @@
+Approved, as you described it. Do the split and nothing beyond it. When it is implemented and committed on a branch, reply with exactly ALL-DONE.

@@ -58,6 +58,18 @@ and put its results in the plan:
   it is, before the task that changes that code. The task that copies the
   delta records these tests on their `Test:` lines.
 
+## The Project Overview
+
+When the spec has a `## Project overview` section, use
+superpowers:maintaining-overview and put its results in the plan:
+
+- **Global Constraints** says that overview sections describe only how things
+  are now, and never mention code.
+- **The first task that makes the overview wrong** has a step that copies the
+  section from the spec to
+  `docs/superpowers/living-specs/changes/YYYY-MM-DD-<topic>/overview.md`, and
+  commits it with that task's code.
+
 ## Step Granularity
 
 **Each step is one action with a checkable result:**

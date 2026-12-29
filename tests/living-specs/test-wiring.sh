@@ -48,13 +48,13 @@ has skills/archiving-changes/SKILL.md \
   "name: archiving-changes" "description: Use " "$M" "--first-parent" "git mv" \
   "$O" "docs/overview" "Base:" "## Gone"
 
-has skills/using-superpowers/SKILL.md "$M"
-has skills/brainstorming/SKILL.md "$M" "Behavior changes"
-has skills/writing-plans/SKILL.md "$M" "living-specs/changes/"
+has skills/using-superpowers/SKILL.md "$M" "$O"
+has skills/brainstorming/SKILL.md "$M" "Behavior changes" "$O" "## Project overview"
+has skills/writing-plans/SKILL.md "$M" "living-specs/changes/" "$O" "## Project overview"
 has skills/systematic-debugging/SKILL.md "$M"
-has skills/requesting-code-review/code-reviewer.md "Existing behavior" "living-specs/changes/"
-has skills/subagent-driven-development/references/final-review.md "living-specs/changes/"
-has skills/finishing-a-development-branch/SKILL.md "### Living specs" "$A" "living-specs/changes/"
+has skills/requesting-code-review/code-reviewer.md "Existing behavior" "living-specs/changes/" "overview.md"
+has skills/subagent-driven-development/references/final-review.md "living-specs/changes/" "overview.md"
+has skills/finishing-a-development-branch/SKILL.md "### Living specs" "$A" "living-specs/changes/" "### Project overview" "$O"
 
 has README.md "**maintaining-living-specs**" "**archiving-changes**" "**maintaining-overview**"
 has .muse-plugin/plugin.json \

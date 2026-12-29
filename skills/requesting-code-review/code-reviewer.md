@@ -97,6 +97,16 @@ Subagent (general-purpose):
     - If there is a delta: does each scenario have a test that checks it?
     The first two are Important at least.
 
+    **Project overview** (only if the repo has `docs/overview/`, or the branch
+    has an `overview.md` under `docs/superpowers/living-specs/changes/`):
+    - Does the change leave a sentence in the overview wrong, or a new
+      feature, screen, part, or dependency undescribed, with no `overview.md`
+      that covers it?
+    - Does that `overview.md` match what was built? Does it describe only how
+      things are now, without paths, class names, commands, or routes?
+    - Was `docs/overview/` edited directly?
+    Each is Important.
+
     **Production readiness:**
     - Migration strategy if schema changed?
     - Backward compatibility considered?

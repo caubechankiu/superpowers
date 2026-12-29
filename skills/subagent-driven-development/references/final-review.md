@@ -24,7 +24,8 @@ superpowers:requesting-code-review's
 the ledger's deferred-minor and parked lines so it can triage which must be
 fixed before merge.
 Give it the path of the spec the plan names, and of the
-branch's delta under `docs/superpowers/living-specs/changes/` if it has one.
+branch's delta and `overview.md` under
+`docs/superpowers/living-specs/changes/` if it has them.
 
 If the final whole-branch review returns findings, dispatch ONE fix subagent
 with the complete findings list — not one fixer per finding.

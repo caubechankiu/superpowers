@@ -64,7 +64,8 @@ already decided.
 When the change touches software that already exists, use
 superpowers:maintaining-living-specs to learn the behavior already in
 force. If merged changes are waiting to be archived, mention it in one
-line.
+line. In a repo with `docs/overview/`, read the project overview too
+(superpowers:maintaining-overview).
 
 ## Your First Message
 
@@ -281,9 +282,12 @@ from without going back to your human partner. Cover:
 - what's left to the builder
 - when existing software will behave differently: a `## Behavior changes`
   section, in the delta format from superpowers:maintaining-living-specs
+- in a software repo, when superpowers:maintaining-overview says the
+  overview needs it: a `## Project overview` section, in its format
 
 When you ask them to approve the design, name each existing behavior it
-changes and how, in the message itself.
+changes and how, in the message itself. Name each decision the project
+overview will record, with its reason.
 
 For a small change, the short design covers the same points in a line
 or two each and goes straight to your human partner, without the

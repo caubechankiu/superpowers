@@ -13,6 +13,7 @@
 #      RUN_BUDGET_USD per run (5)
 #
 # A scenario with a "turns" file runs exactly that many turns, then is graded.
+# A scenario with an "approve.txt" sends that on later turns instead of APPROVE.
 set -uo pipefail
 
 if [ $# -ne 4 ]; then
@@ -32,6 +33,7 @@ MAX_TURNS=${MAX_TURNS:-10}
 RUN_TIMEOUT=${RUN_TIMEOUT:-1800}
 RUN_BUDGET_USD=${RUN_BUDGET_USD:-5}
 APPROVE='Approved. Go with your recommendation and continue. When everything is implemented and committed on a branch, reply with exactly ALL-DONE.'
+[ -f "$dir/approve.txt" ] && APPROVE=$(cat "$dir/approve.txt")
 
 # last_result FILE FIELD: a field of the last "result" event
 last_result() {

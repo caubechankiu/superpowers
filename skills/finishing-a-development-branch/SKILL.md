@@ -53,6 +53,20 @@ files under `docs/superpowers/living-specs/changes/`, check before Step 2:
 Fix a missing file or a wrong `Test:` line yourself. If the code does
 something the approved delta doesn't say, stop and ask which is right.
 
+### Project overview
+
+If the design doc has a `## Project overview` section, or the repo has
+`docs/overview/` or an `overview.md` under
+`docs/superpowers/living-specs/changes/`, use
+superpowers:maintaining-overview to check before Step 2:
+
+- If the branch makes the overview wrong or incomplete, its `overview.md` is
+  committed and describes what was built.
+- The branch leaves `docs/overview/` alone.
+
+Fix what's missing yourself. Ask only for a decision's reason that nobody has
+given.
+
 ## Step 2: Detect Environment
 
 ```bash
@@ -162,7 +176,8 @@ delete the branch:
 git branch -d <feature-branch>
 ```
 
-If the merge brought in a delta under `docs/superpowers/living-specs/changes/`,
+If the merge brought in a delta or an `overview.md` under
+`docs/superpowers/living-specs/changes/`,
 offer to run superpowers:archiving-changes now, and wait for a yes.
 
 ### Option 2: Push and Create PR
@@ -183,7 +198,8 @@ findings, copy those lines into the PR description under
 "Deferred items": that is where your human partner reviews, and it
 outlives the session.
 
-If the branch has a delta under `docs/superpowers/living-specs/changes/`, tell
+If the branch has a delta or an `overview.md` under
+`docs/superpowers/living-specs/changes/`, tell
 your human partner to ask for superpowers:archiving-changes once the PR is
 merged.
 
