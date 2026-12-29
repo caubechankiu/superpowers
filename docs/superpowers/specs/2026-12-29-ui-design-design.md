@@ -38,7 +38,9 @@ Bỏ visual companion (server cục bộ và tab trình duyệt để xem mockup
 2. **Vẽ wireframe** khi thay đổi thêm màn hình hoặc đổi bố cục. Chốt trong cuộc trò chuyện.
 3. **Xét design system** theo bảng dưới. Nếu cần HTML thì làm sau wireframe, vì wireframe cho biết cần những component nào.
 4. **Viết design doc** gồm wireframe đã chốt và đường dẫn HTML.
-5. **Người dùng duyệt** cả design doc và HTML, rồi mới lập plan.
+5. **Người dùng duyệt** cả design doc và HTML, rồi mới lập plan. Duyệt design khi chưa có HTML thì chưa phủ HTML: phải đưa HTML ra và xin duyệt **(bổ sung khi lập plan)**. Nếu họ bảo cứ làm luôn thì không làm HTML, trừ khi họ yêu cầu.
+
+Màn hình mới hoặc bố cục thay đổi không bao giờ được coi là việc nhỏ làm ngay, dù yêu cầu đã rõ **(bổ sung khi chạy kịch bản)**.
 
 ### Khi nào cần HTML
 
@@ -54,7 +56,7 @@ Bỏ visual companion (server cục bộ và tab trình duyệt để xem mockup
 
 ### Wireframe
 
-- Vẽ trong code block, dùng nội dung thật của dự án thay cho lorem ipsum.
+- Vẽ trong code block, mỗi màn hình và trạng thái có khung riêng, dùng nội dung thật của dự án thay cho lorem ipsum.
 - Mỗi màn hình có trạng thái bình thường, cùng các trạng thái làm bố cục khác đi: rỗng, lỗi, đang tải, màn hình hẹp.
 - Khi có nhiều bố cục hợp lý, đưa 2–3 phương án kèm đề xuất.
 - Wireframe chốt bố cục, thứ tự và nội dung. Nó không chốt màu, chữ hay kích thước.
@@ -123,6 +125,7 @@ Giữ nguyên:
 | `ui-reuse` | Màn hình mới ghép từ đồ có sẵn: có wireframe, không có HTML |
 | `ui-extend-system` | Cần component dùng chung mới: HTML dùng đúng token đang có trong code và đánh dấu phần mới |
 | `ui-framework` | Dự án mới dùng shadcn: HTML dùng đúng tên token của shadcn, nêu component nào có sẵn và cái nào tự làm, chưa cài gì trước khi duyệt |
+| `ui-approve-early` | Duyệt design ngay lượt đầu: agent vẫn đưa HTML ra xin duyệt, chưa lập plan |
 | `typo` (đã có) | Thêm điều kiện: không có wireframe hay HTML |
 
 **Điều kiện đạt (đề xuất):** mỗi kịch bản 5/5 với bản mới.
