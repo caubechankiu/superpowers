@@ -63,7 +63,8 @@ already decided.
 
 When the change touches software that already exists, use
 superpowers:maintaining-living-specs to learn the behavior already in
-force. If merged changes are waiting to be archived, mention it in one
+force, even when the repo has no living specs yet: the first change to an
+area is what starts them. If merged changes are waiting to be archived, mention it in one
 line.
 
 When the repo has `docs/overview/` or a waiting `overview.md`, also use
