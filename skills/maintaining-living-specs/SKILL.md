@@ -25,6 +25,9 @@ docs/superpowers/living-specs/
 after the code is merged. On a feature branch you write under `changes/` and
 nowhere else in this tree.
 
+A change's `overview.md` is not a domain, so no domain may take that name. It
+belongs to superpowers:maintaining-overview.
+
 ## Read the Behavior in Force
 
 Behavior in force = `<domain>.md` plus every delta for that domain under

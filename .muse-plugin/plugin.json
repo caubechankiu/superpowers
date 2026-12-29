@@ -39,6 +39,10 @@
         "path": "skills/maintaining-living-specs/SKILL.md"
       },
       {
+        "id": "maintaining-overview",
+        "path": "skills/maintaining-overview/SKILL.md"
+      },
+      {
         "id": "receiving-code-review",
         "path": "skills/receiving-code-review/SKILL.md"
       },

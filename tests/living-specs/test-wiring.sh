@@ -29,14 +29,21 @@ has() {
 
 M=superpowers:maintaining-living-specs
 A=superpowers:archiving-changes
+O=superpowers:maintaining-overview
 
 has skills/maintaining-living-specs/SKILL.md \
   "name: maintaining-living-specs" "description: Use " \
   "## Read the Behavior in Force" "## When a Change Needs a Delta" "## Write the Delta" \
-  "## An Area With No Spec Yet" "## Protected Tests" "$A"
+  "## An Area With No Spec Yet" "## Protected Tests" "$A" "$O"
 has skills/maintaining-living-specs/references/format.md \
   "## ADDED Requirements" "## MODIFIED Requirements" "## REMOVED Requirements" \
   "## BASELINE Requirements" "Before:" "Test:"
+has skills/maintaining-overview/SKILL.md \
+  "name: maintaining-overview" "description: Use " \
+  "## Read the Overview in Force" "## When a Change Needs It" "## Write the Sections" \
+  "## Decisions" "$A"
+has skills/maintaining-overview/references/format.md \
+  "Base:" "## Gone" "## Context" "## Alternatives"
 has skills/archiving-changes/SKILL.md \
   "name: archiving-changes" "description: Use " "$M" "--first-parent" "git mv"
 
@@ -48,9 +55,10 @@ has skills/requesting-code-review/code-reviewer.md "Existing behavior" "living-s
 has skills/subagent-driven-development/references/final-review.md "living-specs/changes/"
 has skills/finishing-a-development-branch/SKILL.md "### Living specs" "$A" "living-specs/changes/"
 
-has README.md "**maintaining-living-specs**" "**archiving-changes**"
+has README.md "**maintaining-living-specs**" "**archiving-changes**" "**maintaining-overview**"
 has .muse-plugin/plugin.json \
-  "skills/maintaining-living-specs/SKILL.md" "skills/archiving-changes/SKILL.md"
+  "skills/maintaining-living-specs/SKILL.md" "skills/archiving-changes/SKILL.md" \
+  "skills/maintaining-overview/SKILL.md"
 if node -e 'JSON.parse(require("fs").readFileSync(".muse-plugin/plugin.json", "utf8"))'; then
   echo "[PASS] .muse-plugin/plugin.json parses"
 else
