@@ -71,4 +71,13 @@ if node -e 'JSON.parse(require("fs").readFileSync(".muse-plugin/plugin.json", "u
 else
   failed=1
 fi
+
+left=$(grep -rnIiE "visual.companion|brainstorm-server|brainstorming/scripts|start-server\.sh|SUPERPOWERS_DISABLE_TELEMETRY" \
+  skills README.md docs/testing.md docs/releasing.md scripts)
+if [ -z "$left" ]; then
+  echo "[PASS] nothing mentions the visual companion"
+else
+  printf '[FAIL] the visual companion is still mentioned:\n%s\n' "$left"
+  failed=1
+fi
 exit "$failed"

@@ -66,7 +66,6 @@ The notes and the bump can go in one PR into `dev`, or the notes can go in a PR 
 Run the plugin tests (see [testing.md](testing.md)). Things that trip up local runs on Jesse's Mac:
 
 - `yq` and graphviz have to be installed.
-- Run `npm ci` in `tests/brainstorm-server` first.
 - Run the Hermes tests with `uv run --with pytest`.
 - Put `/opt/homebrew/bin` first on `PATH`. The mise node shim breaks OpenCode tests that override `HOME`.
 - `tests/codex/test-package-codex-plugin.sh` packages from `HEAD`, so it fails until the version bump is committed.
