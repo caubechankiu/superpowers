@@ -108,8 +108,8 @@ Subagent (general-purpose):
     - Was `docs/overview/` edited in a commit that doesn't archive a change?
     Each is Important.
 
-    **Screens** (only if the plan or spec has wireframes or links a design
-    system page):
+    **Screens** (only if the plan or spec has wireframes or links a
+    design system page):
     - Does each screen have the layout, order, content, and states of its
       wireframe?
     - Do colors, type, spacing, and shared components match the page's tokens?
