@@ -321,6 +321,8 @@ Restart any active Muse sessions after installing so the `SessionStart` hook tak
 
 7. **finishing-a-development-branch** - Activates when tasks complete. Verifies tests, presents options (merge/PR/keep), cleans up worktree.
 
+8. **archiving-changes** - Run after the branch is merged, when you ask for it. Folds the change's behavior delta into the living specs, so the next change starts from what the software does now.
+
 **The agent checks for relevant skills before any task.** Mandatory workflows, not suggestions.
 
 ## When Something Goes Wrong
@@ -358,6 +360,8 @@ Superpowers is built by [Jesse Vincent](https://blog.fsck.com) and the rest of t
 - **receiving-code-review** - Responding to feedback
 - **using-git-worktrees** - Parallel development branches
 - **finishing-a-development-branch** - Merge/PR decision workflow
+- **maintaining-living-specs** - Know the behavior already in force before changing it; record what changes as a delta
+- **archiving-changes** - After a merge, fold finished deltas into the living specs
 - **subagent-driven-development** - Fast iteration with single-pass task review (spec compliance + code quality)
 
 **Meta**

@@ -11,6 +11,10 @@
   "capabilities": {
     "skills": [
       {
+        "id": "archiving-changes",
+        "path": "skills/archiving-changes/SKILL.md"
+      },
+      {
         "id": "brainstorming",
         "path": "skills/brainstorming/SKILL.md"
       },
@@ -29,6 +33,10 @@
       {
         "id": "finishing-a-development-branch",
         "path": "skills/finishing-a-development-branch/SKILL.md"
+      },
+      {
+        "id": "maintaining-living-specs",
+        "path": "skills/maintaining-living-specs/SKILL.md"
       },
       {
         "id": "receiving-code-review",
