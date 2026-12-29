@@ -108,6 +108,17 @@ Subagent (general-purpose):
     - Was `docs/overview/` edited in a commit that doesn't archive a change?
     Each is Important.
 
+    **Screens** (only if the plan or spec has wireframes or links a design
+    system page):
+    - Does each screen have the layout, order, content, and states of its
+      wireframe?
+    - Do colors, type, spacing, and shared components match the page's tokens?
+      With a UI framework, compare the theme. The page only imitates the
+      framework's components, so a difference there is not a finding.
+    - Did a shared color, type style, or component appear or change without
+      being in the page or the requirements?
+    A mismatch with no stated reason is Important.
+
     **Production readiness:**
     - Migration strategy if schema changed?
     - Backward compatibility considered?
