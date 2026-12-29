@@ -37,7 +37,8 @@ git log --first-parent --reverse --diff-filter=A --name-only --format='commit %h
 ```
 
    Changes that arrived in the same commit go in date order, by directory
-   name.
+   name. If one change's `Before:` matches what another change results in,
+   that other one goes first, whatever the log says.
 
 If your human partner hasn't said which to archive, show the list and ask:
 all, or which one. When the one they pick follows an unarchived change to the
@@ -52,6 +53,8 @@ BASELINE in the changes you're archiving:
 - That test checks what the scenario says, values included.
 - With no `Test:` line, read the code and confirm it does what the scenario
   says. List these in your final message as untested.
+
+For each REMOVED entry, confirm the code no longer does it.
 
 A later waiting change can explain a mismatch: when its `Before:` matches
 this delta, the code already reflects the later one. Carry on.
@@ -73,11 +76,12 @@ with a one-line `## Purpose` and `## Requirements`.
 | ADDED | has it, different | Ask |
 | MODIFIED or REMOVED | matches `Before:` | Replace it, or delete it |
 | MODIFIED or REMOVED | differs from `Before:` | Another change got there first: see below |
-| MODIFIED | doesn't have it | Add the new version |
+| MODIFIED | doesn't have it | Add the new version, unless an archived change removed or renamed it: then ask |
 | REMOVED | doesn't have it | Nothing. If an archived change removed it, say so |
 | BASELINE | doesn't have it | Add it, unless an archived change removed it |
 | BASELINE | has it, identical | Nothing |
-| BASELINE | differs, because of an archived change | Keep the spec's version |
+| BASELINE | differs, because an archived change MODIFIED it | Keep the spec's version |
+| BASELINE | differs, because an archived change also recorded it as BASELINE | Keep every scenario from both. Ask if they contradict |
 | BASELINE | differs, and no archived change explains it | Ask |
 
 `Test:` lines don't count as a difference. Keep the one that names a test
@@ -93,6 +97,14 @@ intent.
 - **They can't both hold** (30 minutes became 15 in one and 60 in the
   other): stop and ask. Give both versions, the change each came from, and
   what the code does now. The later merge is not automatically right.
+
+**Once they've answered:**
+
+- **The answer is what the code does:** fold that version, archive the
+  changes it settles, and put the decision in the commit message.
+- **It isn't:** leave the contradicting changes waiting. Say the code needs a
+  fix on a feature branch, with its own delta. When that fix is merged, its
+  delta settles the contradiction: fold it, and don't ask again.
 
 Then read the whole domain file once. Look for requirements that now
 contradict each other, and for scenarios that were there before and are gone

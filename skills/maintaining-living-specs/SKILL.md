@@ -29,7 +29,10 @@ nowhere else in this tree.
 
 Behavior in force = `<domain>.md` plus every delta for that domain under
 `changes/` on the base branch, applied in the order they were merged. A
-pending delta wins over `<domain>.md`: its code is already live.
+pending delta wins over `<domain>.md`: its code is already live. When two
+pending deltas change the same requirement, combine what each changed since
+its `Before:`. superpowers:archiving-changes has the command that lists them
+in merge order.
 
 1. List `docs/superpowers/living-specs/`. Pick the domains your change
    touches, including the ones that only react to what you're changing: who
@@ -50,7 +53,8 @@ and ask which is right. Until they answer, neither is.
 | Behavior someone can observe changes | Yes |
 | Bug fix that restores what a spec already says | No |
 | Bug fix to behavior no spec describes | Yes |
-| Refactor, formatting, docs, typo | No |
+| Protected test moved or renamed (see Protected Tests) | Yes, its `Test:` line only |
+| Any other refactor, formatting, docs, typo | No |
 
 No delta means nothing to write here. Go do the work.
 
@@ -96,11 +100,11 @@ intended, not proof.
 
 ## Protected Tests
 
-> A test named by a `Test:` line may have its expectations changed, be skipped, or be deleted only when the approved delta lists that behavior as MODIFIED or REMOVED. Otherwise a red test means the code is wrong.
+> A test named by a `Test:` line may have its expectations changed, be skipped, or be deleted only when the approved delta lists that behavior as MODIFIED or REMOVED. Otherwise a red test means the code is wrong. MODIFIED unlocks only the scenarios whose expected behavior the delta changes or drops: a scenario restated unchanged, or an entry that changes only a `Test:` line, stays protected.
 
 Renaming, moving, or refactoring a protected test is fine while it expects
 the same thing. Record the new location as a MODIFIED entry that changes
-only the `Test:` line.
+only the `Test:` line. That entry needs no approval: no behavior changes.
 
 A requirement you must keep that has no test gets one first: write it, and
 see it pass on the code as it is, before you change that code. Record it on

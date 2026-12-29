@@ -92,8 +92,8 @@ Subagent (general-purpose):
       saying so? Look at code that reads what this change writes, not only
       at the changed lines.
     - Was an existing test's expectation changed, or the test skipped or
-      deleted, without a MODIFIED or REMOVED entry or a requirement that
-      calls for it?
+      deleted, without a requirement, or a MODIFIED or REMOVED entry, that
+      changes that expectation?
     - If there is a delta: does each scenario have a test that checks it?
     The first two are Important at least.
 

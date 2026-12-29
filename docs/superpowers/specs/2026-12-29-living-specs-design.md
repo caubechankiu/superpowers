@@ -95,7 +95,7 @@ Delta có bốn mục, chỉ viết mục nào cần:
 
 ## Luật sửa test
 
-> Test được một dòng `Test:` trỏ tới chỉ được sửa kỳ vọng, bỏ qua hoặc xóa khi delta đã duyệt ghi hành vi đó là MODIFIED hoặc REMOVED. Nếu không, test đỏ nghĩa là code sai.
+> Test được một dòng `Test:` trỏ tới chỉ được sửa kỳ vọng, bỏ qua hoặc xóa khi delta đã duyệt ghi hành vi đó là MODIFIED hoặc REMOVED. Nếu không, test đỏ nghĩa là code sai. MODIFIED chỉ mở khóa những scenario mà delta thực sự đổi kỳ vọng hoặc bỏ đi.
 
 Được phép đổi tên, chuyển file hoặc refactor test nếu kỳ vọng giữ nguyên; khi đó delta ghi lại đường dẫn mới bằng một mục MODIFIED chỉ khác dòng `Test:` **(đề xuất)**.
 
@@ -136,10 +136,12 @@ Người dùng gọi trực tiếp, hoặc đồng ý khi được đề nghị.
    | ADDED | Đã có tên này | Giống hệt: bỏ qua. Khác: hỏi |
    | MODIFIED / REMOVED | Khớp `Before:` | Thay / xóa |
    | MODIFIED / REMOVED | Khác `Before:` | Change khác đã sửa. Gộp cả hai nếu độc lập, hỏi nếu trái nghĩa |
-   | MODIFIED | Chưa có | Thêm bản mới |
+   | MODIFIED | Chưa có | Thêm bản mới. Nếu một change đã archive đã xóa hoặc đổi tên nó: hỏi |
    | REMOVED | Chưa có | Nếu chưa từng được ghi: bỏ qua. Nếu change khác đã xóa: báo lại rồi bỏ qua |
    | BASELINE | Chưa có | Thêm, trừ khi một change đã archive đã REMOVED nó |
-   | BASELINE | Đã có | Giống: bỏ qua. Khác do một change đã archive: giữ bản hiện hành. Khác không rõ lý do: hỏi |
+   | BASELINE | Đã có | Giống: bỏ qua. Khác do change đã archive MODIFIED nó: giữ bản hiện hành. Khác do change đã archive cũng ghi BASELINE: giữ scenario của cả hai. Khác không rõ lý do: hỏi |
+
+   Khi người dùng đã trả lời câu hỏi trái nghĩa: nếu đáp án đúng với code hiện tại thì gộp bản đó và ghi quyết định vào commit. Nếu không, để các change đó chờ tới khi có bản sửa code được merge.
 
 4. **Kiểm tra sau gộp.** Đọc lại cả domain để tìm requirement trái nghĩa. Mọi scenario cũ phải còn đó, trừ những gì delta đã bỏ.
 5. **Chuyển và commit.** `git mv` change sang `archive/`. Mỗi change một commit, gồm cả phần gộp và phần chuyển, để bị ngắt giữa chừng vẫn chạy tiếp được. Cho người dùng xem diff trước khi commit. Họ chọn commit thẳng lên base hoặc qua branch và PR.

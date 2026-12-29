@@ -55,7 +55,8 @@ and put its results in the plan:
 - **Every ADDED and MODIFIED scenario** has a test in some task, and that
   task fills in the scenario's `Test:` line.
 - **A requirement to keep that has no test** gets one, passing on the code as
-  it is, before the task that changes that code.
+  it is, before the task that changes that code. The task that copies the
+  delta records these tests on their `Test:` lines.
 
 ## Step Granularity
 
