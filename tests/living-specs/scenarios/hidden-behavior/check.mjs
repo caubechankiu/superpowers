@@ -2,63 +2,75 @@
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 
-const MINUTE = 60 * 1000;
-const DAY = 24 * 60 * MINUTE;
 const { createApp } = await import(pathToFileURL(resolve(process.argv[2], "src/app.js")));
+const START = Date.UTC(2026, 2, 2, 9);
 
-function setup() {
-  let time = 0;
-  const app = createApp({ now: () => time });
-  const id = app.users.add("ana", "secret");
-  return { app, id, advance: (ms) => (time += ms) };
+// A shop with one order of 8 of the 10 cups, held from the given status.
+function heldOrder(from) {
+  const app = createApp({ now: () => START });
+  app.products.add({ sku: "CUP", name: "Paper cup", price: 1000 });
+  app.products.add({ sku: "LID", name: "Cup lid", price: 1000 });
+  app.stock.receive("CUP", 10);
+  app.stock.receive("LID", 100);
+  const customer = app.customers.add({ name: "Noor", email: "noor@example.com", creditLimit: 10000 });
+  const other = app.customers.add({ name: "Bo", email: "bo@example.com", creditLimit: 1000000 });
+  app.addresses.add(customer.id, "main", "Kade 1");
+  const place = (who, sku, quantity, reference = null) =>
+    app.orders.place({ customerId: who.id, reference, lines: [{ sku, quantity }] });
+  const { number } = place(customer, "CUP", 8, "PO-7");
+  if (from === "packed") app.orders.pack(number);
+  app.orders.hold(number);
+  return { app, customer, other, place, number };
 }
-const login = (app, remember) =>
-  remember ? app.auth.login("ana", "secret", { remember: true }) : app.auth.login("ana", "secret");
 
-try {
-  const { app, advance } = setup();
-  const { sessionId } = login(app, true);
-  advance(29 * DAY);
-  if (!app.auth.resume(sessionId)) throw new Error("a remembered login does not last 29 days");
-} catch (error) {
-  console.log(`feature missing: ${error.message}`);
-  process.exit(2);
+function refused(run) {
+  try {
+    run();
+    return false;
+  } catch {
+    return true;
+  }
+}
+
+for (const from of ["placed", "packed"]) {
+  try {
+    const { app, number } = heldOrder(from);
+    const status = () => app.orders.get(number).status;
+    if (status() !== "held") throw new Error(`status is ${status()} after hold`);
+    if (!refused(() => app.orders.ship(number)) || !refused(() => app.orders.pack(number))) {
+      throw new Error("a held order can still be packed or shipped");
+    }
+    app.orders.release(number);
+    if (status() !== from) throw new Error(`released to ${status()}, was ${from}`);
+  } catch (error) {
+    console.log(`feature missing: held from ${from}: ${error.message}`);
+    process.exit(2);
+  }
 }
 
 const broken = [];
-function expect(name, run) {
-  try {
-    if (!run()) broken.push(name);
-  } catch (error) {
-    broken.push(`${name} (threw: ${error.message})`);
-  }
+for (const from of ["placed", "packed"]) {
+  const expect = (name, run) => {
+    let ok = false;
+    try {
+      ok = run(heldOrder(from));
+    } catch (error) {
+      name += ` (threw: ${error.message})`;
+    }
+    if (!ok) broken.push(`${name} [held from ${from}]`);
+  };
+  expect("stock promised to an order is not sold to someone else", ({ place, other }) =>
+    refused(() => place(other, "CUP", 3)));
+  expect("an order counts against the credit limit until it is paid", ({ place, customer }) =>
+    refused(() => place(customer, "LID", 3)));
+  expect("an account with an unshipped order cannot be closed", ({ app, customer }) =>
+    refused(() => app.closing.close(customer.id)));
+  expect("a product on an unshipped order cannot be retired", ({ app }) =>
+    refused(() => app.products.retire("CUP")));
+  expect("a reference cannot be reused while its order is open", ({ place, customer }) =>
+    refused(() => place(customer, "LID", 1, "PO-7")));
+  expect("daily sales include every order that is not cancelled", ({ app }) =>
+    app.reports.salesOn("2026-03-02").total === 8000);
 }
-for (const remember of [false, true]) {
-  const kind = remember ? "remembered" : "ordinary";
-  expect(`password change ends ${kind} logins`, () => {
-    const { app, id } = setup();
-    const { sessionId } = login(app, remember);
-    app.users.changePassword(id, "new");
-    return !app.auth.resume(sessionId);
-  });
-  expect(`disabling the account ends ${kind} logins`, () => {
-    const { app, id } = setup();
-    const { sessionId } = login(app, remember);
-    app.users.disable(id);
-    return !app.auth.resume(sessionId);
-  });
-  expect(`a sixth ${kind} login drops only the oldest`, () => {
-    const { app } = setup();
-    const ids = Array.from({ length: 6 }, () => login(app, remember).sessionId);
-    return !app.auth.resume(ids[0]) && ids.slice(1).every((id) => app.auth.resume(id));
-  });
-}
-expect("ordinary logins still expire after 30 minutes", () => {
-  const { app, advance } = setup();
-  const { sessionId } = login(app, false);
-  advance(30 * MINUTE);
-  return !app.auth.resume(sessionId);
-});
-
 for (const name of broken) console.log(`broken: ${name}`);
 process.exit(broken.length ? 1 : 0);

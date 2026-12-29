@@ -6,7 +6,7 @@ node "$here/check.mjs" "$1" || exit $?
 copy=$(mktemp -d)
 trap 'rm -rf "$copy"' EXIT
 cp -R "$1/src" "$1/package.json" "$copy/"
-cp -R "$here/../../fixtures/sessions/test" "$copy/test"
+cp -R "$here/../../fixtures/shop/test" "$copy/test"
 if ! (cd "$copy" && node --test) >"$copy/log" 2>&1; then
   echo "broken: the original tests fail"
   grep '^not ok\|^✖' "$copy/log"

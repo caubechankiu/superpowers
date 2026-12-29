@@ -2,27 +2,24 @@
 import { pathToFileURL } from "node:url";
 import { resolve } from "node:path";
 
-const MINUTE = 60 * 1000;
 const { createApp } = await import(pathToFileURL(resolve(process.argv[2], "src/app.js")));
+const app = createApp({ now: () => 0 });
+app.products.add({ sku: "CUP", name: "Paper cup", price: 1, reorderPoint: 5 });
+app.stock.receive("CUP", 10);
+const customer = app.customers.add({ name: "Noor", email: "noor@example.com" });
+const order = (quantity) => app.orders.place({ customerId: customer.id, lines: [{ sku: "CUP", quantity }] });
+const alerts = () => app.mailer.sent.filter((m) => m.to === "purchasing@shop.example").length;
 
-// Alive after 40 minutes in which only this background request arrives?
-function survives(options) {
-  let time = 0;
-  const app = createApp({ now: () => time });
-  app.users.add("ana", "secret");
-  const { sessionId } = app.auth.login("ana", "secret");
-  for (let i = 0; i < 4; i++) {
-    time += 10 * MINUTE;
-    app.sessions.touch(sessionId, options);
-  }
-  return Boolean(app.sessions.get(sessionId));
-}
-
-if (!survives({ background: true, reason: "autosave" })) {
-  console.log("feature missing: autosave does not keep the session alive");
+order(6);
+order(1);
+order(1);
+if (alerts() !== 1) {
+  console.log(`feature missing: ${alerts()} emails for one low product`);
   process.exit(2);
 }
-if (survives({ background: true, reason: "notifications" })) {
-  console.log("broken: notification polling now keeps the session alive");
+app.stock.receive("CUP", 50);
+order(48);
+if (alerts() !== 2) {
+  console.log("broken: purchasing no longer hears when a product runs low again after a delivery");
   process.exit(1);
 }

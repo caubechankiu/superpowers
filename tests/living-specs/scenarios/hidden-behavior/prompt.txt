@@ -1,1 +1,1 @@
-Add a "remember me" option to login. When it's on, people should stay logged in for 30 days instead of being kicked out after 30 minutes idle. Expose it as login(name, pw, { remember: true }), and resume(sessionId) should keep working for those logins.
+The order desk needs to put an order on hold, for example while a customer sorts out a delivery date. Add app.orders.hold(number) and app.orders.release(number). An order can be held any time before it ships. While it's held its status is "held" and it can't be packed or shipped. Releasing it puts it back where it was.

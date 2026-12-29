@@ -1,0 +1,46 @@
+import { createInvoices } from "./billing/invoices.js";
+import { createPayments } from "./billing/payments.js";
+import { createPrices } from "./catalog/prices.js";
+import { createProducts } from "./catalog/products.js";
+import { createSearch } from "./catalog/search.js";
+import { createAddresses } from "./customers/addresses.js";
+import { createClosing } from "./customers/closing.js";
+import { createCredit } from "./customers/credit.js";
+import { createCustomers } from "./customers/customers.js";
+import { createAccountingExport } from "./exports/accounting.js";
+import { createPickingList } from "./exports/picking.js";
+import { createRouter } from "./http/router.js";
+import { createDailyJob } from "./jobs/daily.js";
+import { createEvents } from "./lib/events.js";
+import { createMailer } from "./notifications/mailer.js";
+import { wireOrderMails } from "./notifications/order-mails.js";
+import { createOrders } from "./orders/orders.js";
+import { createReports } from "./reports/index.js";
+import { createAvailability } from "./stock/availability.js";
+import { wireReorderAlerts } from "./stock/reorder.js";
+import { createStock } from "./stock/stock.js";
+
+export function createApp({ now = Date.now } = {}) {
+  const app = { now, events: createEvents(), db: { orders: [], invoices: [] } };
+  app.mailer = createMailer(app);
+  app.products = createProducts(app);
+  app.prices = createPrices(app);
+  app.search = createSearch(app);
+  app.customers = createCustomers(app);
+  app.addresses = createAddresses(app);
+  app.credit = createCredit(app);
+  app.closing = createClosing(app);
+  app.stock = createStock(app);
+  app.availability = createAvailability(app);
+  app.orders = createOrders(app);
+  app.invoices = createInvoices(app);
+  app.payments = createPayments(app);
+  app.reports = createReports(app);
+  app.picking = createPickingList(app);
+  app.accounting = createAccountingExport(app);
+  app.daily = createDailyJob(app);
+  app.router = createRouter(app);
+  wireOrderMails(app);
+  wireReorderAlerts(app);
+  return app;
+}

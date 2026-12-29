@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 set -euo pipefail
 . "$(dirname "$0")/../../lib.sh"
-make_repo "$1"
+make_repo "$1" shop
