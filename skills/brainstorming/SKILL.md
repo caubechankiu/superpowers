@@ -44,6 +44,8 @@ edit, a fix or a tweak), showing it is the design. Show the change, say
 why this way, and ask for their yes. With their yes, make it, test-first
 where there's behavior to test. There's no design doc and no plan for a
 change you showed whole.
+If it changes how existing software behaves, show the
+behavior delta with it (superpowers:maintaining-living-specs).
 
 Two things aren't implementing: a spike they said yes to (see Spike to
 feel things out), and doing what they asked once they've opted out of
@@ -58,6 +60,11 @@ connects to, and keep reading until you can explain how the relevant
 parts work today and what this change would touch. Never ask what the
 project or their context already answers, or reopen what they've
 already decided.
+
+When the change touches software that already exists, use
+superpowers:maintaining-living-specs to learn the behavior already in
+force. If merged changes are waiting to be archived, mention it in one
+line.
 
 ## Your First Message
 
@@ -272,6 +279,11 @@ from without going back to your human partner. Cover:
 - approaches (above)
 - the parts of the how they decided, as they decided them
 - what's left to the builder
+- when existing software will behave differently: a `## Behavior changes`
+  section, in the delta format from superpowers:maintaining-living-specs
+
+When you ask them to approve the design, name each existing behavior it
+changes and how, in the message itself.
 
 For a small change, the short design covers the same points in a line
 or two each and goes straight to your human partner, without the

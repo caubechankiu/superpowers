@@ -170,6 +170,7 @@ You MUST complete each phase before proceeding to the next.
 **Fix the root cause, not the symptom:**
 
 1. **Create Failing Test Case**
+   - Use the `superpowers:maintaining-living-specs` skill to see whether the fix restores specified behavior or changes it (a change needs a delta)
    - Simplest possible reproduction
    - Automated test if possible
    - One-off test script if no framework

@@ -40,6 +40,19 @@ Tests failing (<N> failures). Must fix before completing:
 
 **If tests pass:** continue to Step 2.
 
+### Living specs
+
+If the design doc has a `## Behavior changes` section, or the branch adds
+files under `docs/superpowers/living-specs/changes/`, check before Step 2:
+
+- The delta is committed under `docs/superpowers/living-specs/changes/` and
+  says what your human partner approved.
+- Each `Test:` line names a test that exists.
+- The branch leaves the domain files and `archive/` alone.
+
+Fix a missing file or a wrong `Test:` line yourself. If the code does
+something the approved delta doesn't say, stop and ask which is right.
+
 ## Step 2: Detect Environment
 
 ```bash
@@ -149,6 +162,9 @@ delete the branch:
 git branch -d <feature-branch>
 ```
 
+If the merge brought in a delta under `docs/superpowers/living-specs/changes/`,
+offer to run superpowers:archiving-changes now, and wait for a yes.
+
 ### Option 2: Push and Create PR
 
 ```bash
@@ -166,6 +182,10 @@ If a plan executor's final message listed deferred minors or parked
 findings, copy those lines into the PR description under
 "Deferred items": that is where your human partner reviews, and it
 outlives the session.
+
+If the branch has a delta under `docs/superpowers/living-specs/changes/`, tell
+your human partner to ask for superpowers:archiving-changes once the PR is
+merged.
 
 Keep the worktree — your human partner iterates on PR feedback there.
 

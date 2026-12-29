@@ -1,0 +1,59 @@
+#!/usr/bin/env bash
+# The living-specs skills exist, are listed everywhere skills are listed, and
+# every workflow skill that depends on them names them. Calls no model.
+# Usage: tests/living-specs/test-wiring.sh
+set -uo pipefail
+
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+cd "$ROOT" || exit 2
+failed=0
+
+# has FILE TEXT...: FILE contains every fixed string
+has() {
+  local file=$1 text missing=0
+  shift
+  if [ ! -f "$file" ]; then
+    echo "[FAIL] $file not found"
+    failed=1
+    return
+  fi
+  for text in "$@"; do
+    if ! grep -qF -- "$text" "$file"; then
+      echo "[FAIL] $file lacks: $text"
+      missing=1
+      failed=1
+    fi
+  done
+  [ "$missing" -eq 0 ] && echo "[PASS] $file"
+}
+
+M=superpowers:maintaining-living-specs
+A=superpowers:archiving-changes
+
+has skills/maintaining-living-specs/SKILL.md \
+  "name: maintaining-living-specs" "description: Use " \
+  "## Read the Behavior in Force" "## When a Change Needs a Delta" "## Write the Delta" \
+  "## An Area With No Spec Yet" "## Protected Tests" "$A"
+has skills/maintaining-living-specs/references/format.md \
+  "## ADDED Requirements" "## MODIFIED Requirements" "## REMOVED Requirements" \
+  "## BASELINE Requirements" "Before:" "Test:"
+has skills/archiving-changes/SKILL.md \
+  "name: archiving-changes" "description: Use " "$M" "--first-parent" "git mv"
+
+has skills/using-superpowers/SKILL.md "$M"
+has skills/brainstorming/SKILL.md "$M" "Behavior changes"
+has skills/writing-plans/SKILL.md "$M" "living-specs/changes/"
+has skills/systematic-debugging/SKILL.md "$M"
+has skills/requesting-code-review/code-reviewer.md "Existing behavior" "living-specs/changes/"
+has skills/subagent-driven-development/references/final-review.md "living-specs/changes/"
+has skills/finishing-a-development-branch/SKILL.md "### Living specs" "$A" "living-specs/changes/"
+
+has README.md "**maintaining-living-specs**" "**archiving-changes**"
+has .muse-plugin/plugin.json \
+  "skills/maintaining-living-specs/SKILL.md" "skills/archiving-changes/SKILL.md"
+if node -e 'JSON.parse(require("fs").readFileSync(".muse-plugin/plugin.json", "utf8"))'; then
+  echo "[PASS] .muse-plugin/plugin.json parses"
+else
+  failed=1
+fi
+exit "$failed"

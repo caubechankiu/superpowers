@@ -29,6 +29,7 @@ When multiple skills apply, process skills come first — they set the approach,
 
 - "Let's build X" → superpowers:brainstorming first, then implementation skills.
 - "Fix this bug" → superpowers:systematic-debugging first, then domain skills.
+- Changing how existing software behaves, however small, in a repo with `docs/superpowers/living-specs/` → superpowers:maintaining-living-specs as well, before you touch code.
 
 ## Red Flags
 

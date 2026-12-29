@@ -40,6 +40,23 @@ deliverable needs them; split only where a reviewer could meaningfully
 reject one task while approving its neighbor. Each task ends with an
 independently testable deliverable.
 
+## Existing Behavior
+
+When the spec has a `## Behavior changes` section, or the repo has
+`docs/superpowers/living-specs/`, use superpowers:maintaining-living-specs
+and put its results in the plan:
+
+- **Global Constraints** carries the Protected Tests rule, word for word, and
+  one line for each existing requirement the touched code must keep.
+- **The first task that changes behavior** has a step that copies the delta
+  from the spec to
+  `docs/superpowers/living-specs/changes/YYYY-MM-DD-<topic>/<domain>.md`, and
+  commits it with that task's code.
+- **Every ADDED and MODIFIED scenario** has a test in some task, and that
+  task fills in the scenario's `Test:` line.
+- **A requirement to keep that has no test** gets one, passing on the code as
+  it is, before the task that changes that code.
+
 ## Step Granularity
 
 **Each step is one action with a checkable result:**
@@ -172,7 +189,9 @@ After writing the complete plan, look at the spec with fresh eyes and check the 
 
 **4. Review Focus:** For each input class or failure mode the spec implies, is there a task whose tests exercise it? The five uncovered ones most likely to bite a person go in the Review Focus section, and each line there gets its test added to the owning task. An empty section means you checked and found none, not that you skipped the check.
 
-**5. Proportion:** Compare the plan's length to the spec's. A plan several times longer than the spec it implements is a transcript of the program, not a plan. If code blocks are most of the document, replace bodies with signatures, test names and assertions, and check that each step is still unambiguous.
+**5. Existing behavior:** If the Existing Behavior section applies, can you point to the step that copies the delta, a test for each ADDED and MODIFIED scenario, and a passing test for each requirement to keep?
+
+**6. Proportion:** Compare the plan's length to the spec's. A plan several times longer than the spec it implements is a transcript of the program, not a plan. If code blocks are most of the document, replace bodies with signatures, test names and assertions, and check that each step is still unambiguous.
 
 If you find issues, fix them inline. No need to re-review — just fix and move on. If you find a spec requirement with no task, add the task.
 

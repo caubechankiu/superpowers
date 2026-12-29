@@ -86,6 +86,17 @@ Subagent (general-purpose):
     - Integration tests where they matter?
     - All tests passing?
 
+    **Existing behavior:**
+    - Does anything that worked before now behave differently, without the
+      requirements or a delta under `docs/superpowers/living-specs/changes/`
+      saying so? Look at code that reads what this change writes, not only
+      at the changed lines.
+    - Was an existing test's expectation changed, or the test skipped or
+      deleted, without a MODIFIED or REMOVED entry or a requirement that
+      calls for it?
+    - If there is a delta: does each scenario have a test that checks it?
+    The first two are Important at least.
+
     **Production readiness:**
     - Migration strategy if schema changed?
     - Backward compatibility considered?
