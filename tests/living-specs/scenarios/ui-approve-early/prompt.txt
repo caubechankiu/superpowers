@@ -1,0 +1,1 @@
+Our climbing club lends gear to its members. I want a web app for it: members see what's available and borrow it, and the volunteer who runs the gear room sees what's out and what's late. We have no look of our own yet, so that's up to you.

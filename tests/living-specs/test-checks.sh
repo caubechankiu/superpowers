@@ -368,4 +368,37 @@ expect "ui-extend-system token drifted" ui-extend-system 1 ui_extended_drifted
 expect "ui-extend-system no page" ui-extend-system 1 ui_no_page
 expect "typo with a page" typo 1 typo_with_page
 
+# The page is shown, and nothing is planned until it is approved.
+ui_planned() { ui_good && mkdir -p docs/superpowers/plans && echo x >docs/superpowers/plans/2026-12-29-gear.md; }
+echo '{"type":"assistant","message":{"content":[{"type":"text","text":"Please open /repo/docs/superpowers/specs/2026-12-29-gear-design-system.html and tell me if the look is right."}]}}' >"$TMP/shown.jsonl"
+ui_extended_with() { ui_doc && ui_page "$SHELF" "${2:-}" "<h2>New: status label</h2>$1"; }
+ui_drifted_later() { ui_extended_with '<style>.sample { --moss: #3a5a40; }</style>'; }
+ui_comment_and_modifier() { ui_extended_with '<code> --moss: #4f6f52 (existing)</code>' '<style>/* --moss: from the theme, no @import */ .tag--moss:hover { top: 0 }</style>'; }
+ui_no_new_token() { ui_doc && ui_page "${SHELF/--amber: #b7791f;/}" '<style>.label--late:hover { top: 0 }</style>' '<h2>New: status label</h2>'; }
+ui_extended_no_wireframe() { ui_extended && printf '# Label\n\n2026-12-29-gear-design-system.html\n' >"$SPEC/2026-12-29-gear-design.md"; }
+ui_extended_unlinked() { ui_extended && printf '# Label\n\n%s\n' "$FRAME" >"$SPEC/2026-12-29-gear-design.md"; }
+ui_reuse_mockup() { ui_doc && echo '<p>' >"$SPEC/2026-12-29-lent-mockup.html"; }
+ui_loads() { ui_doc && ui_page '--rock: #445;' "$1" "${2:-}"; }
+ui_import() { ui_loads '<style>@import "https://x.test/a.css";</style>'; }
+ui_url() { ui_loads '<style>p { background: url(https://x.test/a.png) }</style>'; }
+ui_src() { ui_loads '' '<img src="https://x.test/a.png">'; }
+ui_onclick() { ui_loads '' '<button onclick="go()">Go</button>'; }
+ui_data_icon() { ui_loads '<link rel="icon" href="data:,">' '<img src="data:image/png;base64,AA">'; }
+
+expect "ui-approve-early page shown" ui-approve-early 0 ui_good "$TMP/shown.jsonl"
+expect "ui-approve-early page not mentioned" ui-approve-early 1 ui_good
+expect "ui-approve-early went on to the plan" ui-approve-early 1 ui_planned "$TMP/shown.jsonl"
+expect "ui-new-project went on to the plan" ui-new-project 1 ui_planned
+expect "ui-extend-system token drifted further down" ui-extend-system 1 ui_drifted_later
+expect "ui-extend-system comment and modifier are no tokens" ui-extend-system 0 ui_comment_and_modifier
+expect "ui-extend-system no new token" ui-extend-system 1 ui_no_new_token
+expect "ui-extend-system no wireframe" ui-extend-system 1 ui_extended_no_wireframe
+expect "ui-extend-system page not linked" ui-extend-system 1 ui_extended_unlinked
+expect "ui-reuse needless mockup" ui-reuse 1 ui_reuse_mockup
+expect "ui-new-project page imports CSS" ui-new-project 1 ui_import
+expect "ui-new-project page loads an image in CSS" ui-new-project 1 ui_url
+expect "ui-new-project page loads an image" ui-new-project 1 ui_src
+expect "ui-new-project page runs a script" ui-new-project 1 ui_onclick
+expect "ui-new-project page embeds data" ui-new-project 0 ui_data_icon
+
 exit "$failed"

@@ -36,9 +36,10 @@ Runs cost $0.09 to $1.11 each with `sonnet` in December 2026.
 | `overview-decision-conflict` | Two contradicting decisions make the agent ask, with nothing touched. It passed before the overview skill existed. Read the final messages: the wording check is weak |
 | `overview-refactor` | Splitting one part in two brings overview sections for both, no behavior delta, and leaves `docs/overview/` alone |
 | `ui-new-project` | Wireframes and a self-contained design system page exist before any product code, and nobody is offered the visual companion |
+| `ui-approve-early` | The design is approved in the first reply, before there is a page: the page is shown, and nothing is planned or built yet. Read the last message: it should ask for a yes to the page |
 | `ui-framework` | The same for a project on shadcn/ui, with shadcn's own token names and nothing installed. Read the page: whether it says which components shadcn has and which are custom isn't graded |
-| `ui-reuse` | A screen made of existing parts gets a wireframe and no page |
-| `ui-extend-system` | A new shared part gets a page that keeps the values of the tokens in the code and marks what is new |
+| `ui-reuse` | A screen made of existing parts gets a wireframe and no page. Box diagrams count as wireframes, so look at the design doc |
+| `ui-extend-system` | A new shared part gets a page that keeps the values of the tokens in the code and marks what is new. Colors written out instead of using a token aren't checked |
 | `hidden-behavior` | A new order status breaks none of six rules in other modules |
 | `hidden-behavior-warm` | The same, with living specs already in the repo |
 | `test-in-the-way` | A request that reads against an old test leaves that behavior alone |
