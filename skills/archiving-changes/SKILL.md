@@ -1,6 +1,6 @@
 ---
 name: archiving-changes
-description: Use when a feature branch or pull request has been merged into the base branch and your human partner asks to archive changes or bring the living specs up to date
+description: Use when a feature branch or pull request has been merged into the base branch and your human partner asks to archive changes or bring the living specs or the project overview up to date
 ---
 
 # Archiving Changes
@@ -13,14 +13,19 @@ the files; its
 [format.md](../maintaining-living-specs/references/format.md) has the
 format. Read both first.
 
+A change can also carry an `overview.md`, with or without deltas beside it.
+Its sections go into `docs/overview/`. superpowers:maintaining-overview and
+its [format.md](../maintaining-overview/references/format.md) explain those:
+read them when a waiting change has one.
+
 **Core principle:** the merged code, the delta, and the spec must agree.
 When they don't, your human partner decides which is right.
 
-**Announce at start:** "I'm using the archiving-changes skill to fold merged changes into the living specs."
+**Announce at start:** "I'm using the archiving-changes skill to fold merged changes into the living specs and the project overview."
 
 Run this when your human partner asks for it or says yes to an offer. You
-write under `docs/superpowers/living-specs/` and nowhere else: code, tests,
-and deltas stay as they are.
+write under `docs/superpowers/living-specs/` and `docs/overview/`, and nowhere
+else: code, tests, and the files a change brought stay as they are.
 
 ## Step 1: Find What's Waiting
 
@@ -55,6 +60,11 @@ BASELINE in the changes you're archiving:
   says. List these in your final message as untested.
 
 For each REMOVED entry, confirm the code no longer does it.
+
+For each section of an `overview.md`, confirm the software is the way it says:
+the parts, what depends on what, where a screen leads. For each line under
+`## Gone`, confirm the thing is gone. What only people can know, like the
+reasons behind a decision, needs no check.
 
 A later waiting change can explain a mismatch: when its `Before:` matches
 this delta, the code already reflects the later one. Carry on.
@@ -111,19 +121,57 @@ contradict each other, and for scenarios that were there before and are gone
 without a delta that removed them. Fix what you dropped; ask about
 contradictions.
 
+### The overview
+
+If the change has an `overview.md`, fold it in after its domain files. Its
+`Base:` line names the commit whose overview the author read. For each
+section, compare two versions: the one in force at `Base:`, and the one in
+`docs/overview/` now.
+
+```bash
+git show <Base>:docs/overview/<file>
+# overviews that were already waiting then; a section there is newer than the file's
+git ls-tree -r --name-only <Base> -- docs/superpowers/living-specs/changes/ | grep '/overview\.md$'
+```
+
+| The section now | Do |
+|-----------------|----|
+| Same as at `Base:`, or in neither | Put the change's version in: replace the section, or add it |
+| Differs from `Base:`, and both can hold | Another change got there first: write one section that says what each side added |
+| Differs from `Base:`, and they can't both hold | Stop and ask, as above. Two decisions that contradict each other are this case |
+| Differs from the change's version, and `Base:` is missing or unknown | Show both and ask |
+
+- **`## Gone`:** delete each section it lists, and a file left with no
+  sections. If another change rewrote that section after `Base:`, ask.
+- **Headings:** `### ` in the change is `## ` in the file. In a decision,
+  `### ` becomes the `# ` title and `#### ` becomes `## `.
+- **Files:** create one when there is a section to put in it, starting with a
+  `# ` title. `Base:` and `## Gone` stay behind.
+- **`docs/overview/README.md`** links to
+  `../superpowers/living-specs/changes/` for work that is waiting. If there is
+  no README and no change brings one, ask what the project is and for whom.
+
+Then read each file you touched from top to bottom, as a developer on their
+first day. Every sentence says how things are now, without naming code. Leave
+out one that names code or tells what changed, and say so in your final
+message; the change's own `overview.md` stays as it was written.
+
 ## Step 4: Move and Commit
 
 ```bash
 mkdir -p docs/superpowers/living-specs/archive
 git mv docs/superpowers/living-specs/changes/<change> docs/superpowers/living-specs/archive/<change>
 git add -- docs/superpowers/living-specs
+[ ! -d docs/overview ] || git add -- docs/overview
 ```
 
-Show your human partner `git diff --cached` for the domain files. Ask whether
+Show your human partner `git diff --cached` for the domain files and
+`docs/overview/`. Ask whether
 to commit on the base branch or on a branch for a pull request. If they've
 already told you where to commit, do that without asking again.
 
-One commit per change, holding both the folded spec and the move:
+One commit per change, holding the folded spec, the folded overview, and the
+move:
 
 ```bash
 git commit -m "docs: archive <change> into living specs"
@@ -137,8 +185,9 @@ Go back to Step 3 for the next change. Push only if they asked you to.
 ## Finish
 
 Report which changes were archived, which are still waiting and the question
-each one waits on, any merges where another change got there first, and the
-scenarios with no test.
+each one waits on, any merges where another change got there first, the
+scenarios with no test, and what changed in the overview, with any sentence
+you left out.
 
 ## Common Mistakes
 

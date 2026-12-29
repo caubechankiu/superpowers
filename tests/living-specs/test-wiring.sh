@@ -45,7 +45,8 @@ has skills/maintaining-overview/SKILL.md \
 has skills/maintaining-overview/references/format.md \
   "Base:" "## Gone" "## Context" "## Alternatives"
 has skills/archiving-changes/SKILL.md \
-  "name: archiving-changes" "description: Use " "$M" "--first-parent" "git mv"
+  "name: archiving-changes" "description: Use " "$M" "--first-parent" "git mv" \
+  "$O" "docs/overview" "Base:" "## Gone"
 
 has skills/using-superpowers/SKILL.md "$M"
 has skills/brainstorming/SKILL.md "$M" "Behavior changes"
