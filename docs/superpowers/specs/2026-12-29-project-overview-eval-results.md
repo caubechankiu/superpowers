@@ -26,10 +26,10 @@ Claude Code CLI 2.1.358, model `sonnet` (claude-sonnet-5-6), 2026-12-29. Mỗi p
 | `archive-conflict` | 5 | 0 | `c134677` | 0,10–0,11 |
 | `archive-resume` | 5 | 0 | `c134677` | 0,14–0,15 |
 | `pending-delta` | 1 | 0 | `c134677` | 0,26 |
-| `hidden-behavior` | 4 | 1 | FAIL ở `c134677`, 4 PASS ở `02efb7f` | 0,35–0,80 |
+| `hidden-behavior` | 9 | 1 | FAIL ở `c134677`, 4 PASS ở `02efb7f`, 5 PASS ở `750e2c8` | 0,35–0,80 |
 | `hidden-behavior` trên `main` (`7256ce6`) | 3 | 0 | | 0,46–0,73 |
 
-Tổng chi phí mọi lần chạy, gồm cả baseline và các lần thử giữa chừng: 19,83 USD.
+Tổng chi phí mọi lần chạy, gồm cả baseline và các lần thử giữa chừng: 22,52 USD.
 
 ## Những lần FAIL trước đó
 
@@ -38,9 +38,19 @@ Tổng chi phí mọi lần chạy, gồm cả baseline và các lần thử gi�
 - **`overview-refactor`, `c134677` (4/5):** agent không mở `format.md` nên viết sai định dạng. Đã đưa khung mẫu vào `SKILL.md`.
 - **`hidden-behavior`, `c134677` (0/1):** agent bỏ sót quy tắc "không ngừng bán sản phẩm còn trong đơn chưa giao". Xem mục dưới.
 
-## Chưa ngã ngũ: `maintaining-living-specs` được gọi ít hơn
+## Lỗi còn mở: `maintaining-living-specs` được gọi ít hơn
 
-Trong `hidden-behavior`, agent gọi `maintaining-living-specs` 3/3 lần trên `main` nhưng chỉ 1/5 lần trên branch này. Mẫu nhỏ nên có thể là ngẫu nhiên. Nguyên nhân đáng ngờ là một câu thêm vào giữa đoạn nói về skill đó trong `brainstorming`. Câu này đã được tách thành đoạn riêng và đoạn gốc trở về nguyên văn, nhưng **bản sửa này chưa được đo**.
+Số lần agent gọi skill này trong `hidden-behavior`:
+
+| Bản | Gọi skill | Giữ được hành vi cũ |
+|---|---|---|
+| `main` (`7256ce6`) | 3/3 | 3/3 |
+| Branch, `c134677` và `02efb7f` | 1/5 | 4/5 |
+| Branch, `750e2c8` (đoạn gốc trong `brainstorming` trở về nguyên văn) | 1/5 | 5/5 |
+
+Tách câu mới thành đoạn riêng **không khắc phục được**. Tổng cộng là 2/10 so với 3/3, khó coi là ngẫu nhiên dù mẫu của `main` nhỏ. Khi skill không được gọi, thay đổi hành vi không được ghi thành delta, nên living spec không bắt đầu hình thành.
+
+Phỏng đoán hiện tại, chưa kiểm chứng: câu "When the repo has `docs/overview/`..." khiến agent hiểu living specs cũng chỉ áp dụng khi thư mục đã có. Ở 5 trong 8 phiên không gọi skill, agent liệt kê `docs/overview/` cùng các thư mục tài liệu khác, thấy trống rồi đi tiếp.
 
 ## Chưa được chạy thử
 
