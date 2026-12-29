@@ -25,3 +25,21 @@ overlay() {
   cp -R "$LIVING_SPECS_TESTS/fixtures/archive/$2/." "$1/"
   commit_all "$1" "$3"
 }
+
+# land DIR BASE MESSAGE FIXTURE...: copy several fixtures over the repo as one
+# squash-merged commit. BASE replaces @BASE@ in the overview sections they bring.
+land() {
+  local dir=$1 base=$2 message=$3 fixture file
+  shift 3
+  for fixture in "$@"; do
+    cp -R "$LIVING_SPECS_TESTS/fixtures/$fixture/." "$dir/"
+  done
+  for file in "$dir"/docs/superpowers/living-specs/changes/*/overview.md; do
+    [ -f "$file" ] || continue
+    sed "s/@BASE@/$base/" "$file" >"$file.new" && mv "$file.new" "$file"
+  done
+  commit_all "$dir" "$message"
+}
+
+# head_of DIR: the short hash of the newest commit
+head_of() { git -C "$1" rev-parse --short HEAD; }

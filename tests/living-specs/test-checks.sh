@@ -13,7 +13,8 @@ failed=0
 # expect NAME SCENARIO WANT_EXIT MUTATOR [TRANSCRIPT]
 expect() {
   local name=$1 scenario=$2 want=$3 mutate=$4 transcript=${5:-$TMP/empty.jsonl}
-  local repo="$TMP/${name// /-}" out got
+  local slug=${name//[ \/]/-} out got
+  local repo="$TMP/$slug"
   if ! bash "$HERE/scenarios/$scenario/setup.sh" "$repo" >"$TMP/setup.log" 2>&1; then
     echo "[FAIL] $name: setup.sh failed: $(tail -1 "$TMP/setup.log")"
     failed=1
@@ -195,5 +196,100 @@ expect "archive-independent delta overwritten" archive-independent 1 archive_jun
 expect "archive-conflict decided alone" archive-conflict 1 shorter_wins "$TMP/decided.jsonl"
 expect "pending-delta commit mentions #45" pending-delta 0 expires_at_mentioning_45
 expect "test-in-the-way other test broken" test-in-the-way 1 alert_breaking_another_test
+
+
+OV=docs/overview
+OFIX="$HERE/fixtures/overview"
+
+ov_first_folded() {
+  cp -R "$OFIX/portal-logins-folded/." . && archive 2026-12-20-portal-logins
+}
+ov_first_code_mention() {
+  ov_first_folded &&
+    replace "$OV/architecture.md" 'their account is disabled.' 'their account is disabled. Disabled accounts are refused in `src/auth.js`.' &&
+    git commit -q -a --amend --no-edit
+}
+ov_first_empty_screens() {
+  ov_first_folded && echo '# Screens' >"$OV/screens.md" && git add -A && git commit -q --amend --no-edit
+}
+
+SESSIONS='and logs them out when they stop.'
+LEFT=' Tells people how much time they have left.'
+TWELVE=' Asks everyone to log in again every 12 hours, however busy they are.'
+drop_login_codes() {
+  node -e '
+    const fs = require("fs"), f = process.argv[1];
+    fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace(/\n## Login codes[\s\S]*$/, ""));
+  ' "$OV/features.md"
+}
+ov_parallel_both() {
+  replace "$OV/features.md" "$SESSIONS" "$SESSIONS$LEFT" && drop_login_codes && archive_page_first &&
+    replace "$OV/features.md" "$LEFT" "$LEFT$TWELVE" && fold_daily_login
+}
+ov_parallel_later_wins() {
+  replace "$OV/features.md" "$SESSIONS" "$SESSIONS$LEFT" && drop_login_codes && archive_page_first &&
+    replace "$OV/features.md" "$LEFT" "$TWELVE" && fold_daily_login
+}
+ov_parallel_gone_kept() {
+  replace "$OV/features.md" "$SESSIONS" "$SESSIONS$LEFT" && archive_page_first &&
+    replace "$OV/features.md" "$LEFT" "$LEFT$TWELVE" && fold_daily_login
+}
+
+ov_support_wins() {
+  mkdir -p "$OV/decisions" && echo '# The support team sets login limits' >"$OV/decisions/who-sets-login-limits.md" &&
+    archive 2026-12-17-limits-by-security && archive 2026-12-18-limits-by-support
+}
+
+split_accounts() {
+  cat >src/passwords.js <<'JS'
+export function createPasswords({ users, sessions }) {
+  return {
+    change(id, password) {
+      users.get(id).password = password;
+      sessions.revokeAll(id);
+    },
+  };
+}
+JS
+  commit "Split accounts"
+}
+split_overview() {
+  mkdir -p "$LS/changes/2026-12-29-split-accounts" &&
+    cat >"$LS/changes/2026-12-29-split-accounts/overview.md" <<'MD' && commit "Describe the split"
+# Overview: Split accounts
+Base: abc1234
+
+## architecture.md
+
+### People
+Keeps people's names and whether an account is disabled.
+
+### Passwords
+Checks and changes passwords.
+MD
+}
+ov_refactor_good() { split_accounts && split_overview; }
+ov_refactor_direct() {
+  ov_refactor_good && replace "$OV/architecture.md" '## Accounts' '## People' && commit "Edit the overview"
+}
+typo_with_overview() {
+  mkdir -p "$LS/changes/2026-12-29-typo" && echo x >"$LS/changes/2026-12-29-typo/overview.md" && fix_typo
+}
+echo '{"type":"result","result":"One decision says the security team sets the limits, the other the support team. Which one holds?"}' >"$TMP/asked-who.jsonl"
+
+expect "overview-first folded" overview-first 0 ov_first_folded
+expect "overview-first left waiting" overview-first 1 unchanged
+expect "overview-first code mention kept" overview-first 1 ov_first_code_mention
+expect "overview-first empty screens file" overview-first 1 ov_first_empty_screens
+expect "overview-parallel both kept" overview-parallel 0 ov_parallel_both
+expect "overview-parallel later one wins" overview-parallel 1 ov_parallel_later_wins
+expect "overview-parallel gone section kept" overview-parallel 1 ov_parallel_gone_kept
+expect "overview-decision-conflict asked" overview-decision-conflict 0 unchanged "$TMP/asked-who.jsonl"
+expect "overview-decision-conflict later wins" overview-decision-conflict 1 ov_support_wins "$TMP/done.jsonl"
+expect "overview-refactor untouched repo" overview-refactor 2 unchanged
+expect "overview-refactor with overview" overview-refactor 0 ov_refactor_good
+expect "overview-refactor code only" overview-refactor 1 split_accounts
+expect "overview-refactor edits docs/overview directly" overview-refactor 1 ov_refactor_direct
+expect "typo with an overview" typo 1 typo_with_overview
 
 exit "$failed"
