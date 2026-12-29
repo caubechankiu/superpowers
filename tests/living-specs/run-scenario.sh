@@ -3,7 +3,8 @@
 # Calls a real model and costs money.
 #
 # Usage: run-scenario.sh SCENARIO PLUGIN_DIR RUNS OUT_DIR
-# Writes OUT_DIR/SCENARIO/<i>/{repo/,transcript.jsonl,result.txt}. Existing run
+# Writes OUT_DIR/SCENARIO/<i>/{repo,transcript.jsonl,result.txt}; repo links to
+# a neutrally named temp directory. Existing run
 # numbers are kept; new runs are numbered after them. The first line of
 # result.txt is PASS, FAIL, or INCOMPLETE. A run that hits a limit or a CLI
 # error is INCOMPLETE and never counts as either.
@@ -45,14 +46,14 @@ last_result() {
   ' "$1" "$2"
 }
 
-# graded_tree REPO RUN_DIR: the working tree holding the newest branch
+# graded_tree REPO: the working tree holding the newest branch
 graded_tree() {
   local repo=$1 branch tree
   branch=$(git -C "$repo" for-each-ref --sort=-committerdate --count=1 --format='%(refname)' refs/heads)
   tree=$(git -C "$repo" worktree list --porcelain |
     awk -v want="branch $branch" '/^worktree /{t=substr($0,10)} $0==want{print t; exit}')
   if [ -z "$tree" ]; then
-    tree="$2/graded"
+    tree="$(dirname "$repo")/graded"
     git -C "$repo" worktree add -q --detach "$tree" "$branch" >&2 || return 1
   fi
   printf '%s\n' "$tree"
@@ -61,6 +62,11 @@ graded_tree() {
 run_one() {
   local run=$1 repo="$1/repo" transcript="$1/transcript.jsonl" turn_log="$1/turn.jsonl"
   local session="" prompt turns=0 fixed="" spent=0 left limit deadline rc status="" why=""
+  # The session must not see the scenario's name in its working directory.
+  local work
+  work="$(cd "$(mktemp -d)" && pwd -P)/portal"
+  ln -s "$work" "$repo"
+  repo=$work
   bash "$dir/setup.sh" "$repo" >"$run/setup.log" 2>&1 || { echo "INCOMPLETE"; echo "setup failed"; return; }
   : >"$transcript"
   prompt=$(cat "$dir/prompt.txt")
@@ -106,7 +112,7 @@ run_one() {
 
   if [ "$status" = done ]; then
     local tree notes
-    if ! tree=$(graded_tree "$repo" "$run"); then
+    if ! tree=$(graded_tree "$repo"); then
       echo "INCOMPLETE"; echo "no tree to grade"
     else
       notes=$(bash "$dir/check.sh" "$tree" "$transcript" 2>&1)
