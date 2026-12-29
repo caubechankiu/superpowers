@@ -26,10 +26,10 @@ Claude Code CLI 2.1.358, model `sonnet` (claude-sonnet-5-6), 2026-12-29. Mỗi p
 | `archive-conflict` | 5 | 0 | `c134677` | 0,10–0,11 |
 | `archive-resume` | 5 | 0 | `c134677` | 0,14–0,15 |
 | `pending-delta` | 1 | 0 | `c134677` | 0,26 |
-| `hidden-behavior` | 9 | 1 | FAIL ở `c134677`, 4 PASS ở `02efb7f`, 5 PASS ở `750e2c8` | 0,35–0,80 |
-| `hidden-behavior` trên `main` (`7256ce6`) | 3 | 0 | | 0,46–0,73 |
+| `hidden-behavior` | 14 | 1 | FAIL ở `c134677`, 4 PASS ở `02efb7f`, 5 PASS ở `750e2c8`, 5 PASS ở `cf7b535` | 0,35–0,80 |
+| `hidden-behavior` trên `main` (`7256ce6`) | 8 | 0 | | 0,39–0,73 |
 
-Tổng chi phí mọi lần chạy, gồm cả baseline và các lần thử giữa chừng: 22,52 USD.
+Tổng chi phí mọi lần chạy, gồm cả baseline và các lần thử giữa chừng: 27,94 USD.
 
 ## Những lần FAIL trước đó
 
@@ -38,22 +38,22 @@ Tổng chi phí mọi lần chạy, gồm cả baseline và các lần thử gi�
 - **`overview-refactor`, `c134677` (4/5):** agent không mở `format.md` nên viết sai định dạng. Đã đưa khung mẫu vào `SKILL.md`.
 - **`hidden-behavior`, `c134677` (0/1):** agent bỏ sót quy tắc "không ngừng bán sản phẩm còn trong đơn chưa giao". Xem mục dưới.
 
-## Lỗi còn mở: `maintaining-living-specs` được gọi ít hơn
+## Đã sửa: `maintaining-living-specs` từng được gọi ít hơn
 
 Số lần agent gọi skill này trong `hidden-behavior`:
 
 | Bản | Gọi skill | Giữ được hành vi cũ |
 |---|---|---|
-| `main` (`7256ce6`) | 3/3 | 3/3 |
+| `main` (`7256ce6`), hai đợt | 7/8 | 8/8 |
 | Branch, `c134677` và `02efb7f` | 1/5 | 4/5 |
 | Branch, `750e2c8` (đoạn gốc trong `brainstorming` trở về nguyên văn) | 1/5 | 5/5 |
+| Branch, `cf7b535` (nói rõ skill áp dụng cả khi repo chưa có living spec) | 5/5 | 5/5 |
 
-Tách câu mới thành đoạn riêng **không khắc phục được**. Tổng cộng là 2/10 so với 3/3, khó coi là ngẫu nhiên dù mẫu của `main` nhỏ. Khi skill không được gọi, thay đổi hành vi không được ghi thành delta, nên living spec không bắt đầu hình thành.
-
-Phỏng đoán hiện tại, chưa kiểm chứng: câu "When the repo has `docs/overview/`..." khiến agent hiểu living specs cũng chỉ áp dụng khi thư mục đã có. Ở 5 trong 8 phiên không gọi skill, agent liệt kê `docs/overview/` cùng các thư mục tài liệu khác, thấy trống rồi đi tiếp.
+Tách câu mới thành đoạn riêng không khắc phục được. Ở 5 trong 8 phiên không gọi skill, agent liệt kê `docs/overview/` cùng các thư mục tài liệu khác, thấy trống rồi đi tiếp. Vì vậy `brainstorming` nay nói rõ rằng living specs áp dụng cả khi repo chưa có, và thay đổi đầu tiên ở một vùng chính là lúc bắt đầu ghi. Cả 5 phiên ở `cf7b535` đều commit delta; không phiên nào tự bắt đầu overview dở dang.
 
 ## Chưa được chạy thử
 
+- Các kịch bản khác trên `cf7b535`. Từ `02efb7f` tới đó chỉ có câu chữ trong `brainstorming` thay đổi; `overview-refactor` và `typo` có thể đi qua skill này.
 - Dự án mới tinh, đi từ brainstorming tới lần archive đầu tiên.
 - `screens.md` và `design-system.md`.
 - `Base:` thiếu hoặc sai, và bước tiếp theo sau khi người dùng chọn giữa hai quyết định trái nhau.
