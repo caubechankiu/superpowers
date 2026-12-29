@@ -38,6 +38,8 @@ Loans, nothing is out
 └────────────────────────────────────────────────┘
 ```
 
+- **A frame around each screen,** in a fenced code block, as above. Draw one
+  for each state too. The design doc uses the same frames.
 - **Real content:** names, labels, and messages as they would appear.
 - **Every state that changes the layout:** the normal one, and where they
   apply, empty, error, loading, and a narrow screen.

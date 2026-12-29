@@ -52,7 +52,7 @@ has skills/archiving-changes/SKILL.md \
 
 has skills/using-superpowers/SKILL.md "$M" "$O" 'waiting `overview.md`'
 has skills/brainstorming/SKILL.md "$M" "even when the repo has no living specs yet" "Behavior changes" "$O" "## Project overview"
-has skills/brainstorming/SKILL.md "references/ui-design.md" "design system page" "show that first"
+has skills/brainstorming/SKILL.md "references/ui-design.md" "design system page" "show that first" "never one of these"
 has skills/brainstorming/references/ui-design.md \
   "## Wireframes" "## When the Look Needs a Page" "## The Design System Page" \
   "## With a UI Framework" "## Approval" "-design-system.html" "--primary" "$O"

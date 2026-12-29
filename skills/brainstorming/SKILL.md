@@ -21,6 +21,8 @@ why?
 
 - **Everything that matters is in the request** ("make the icon cornflower
   blue"). This is a quick, clear task. Do it, and say what you did.
+  A new screen or a changed layout is never one of these, however clear the
+  request: they see its wireframe and say yes before you build it.
 - **A new standalone thing that fits in one file** (a script, a
   one-off tool), where anything they left out has an obvious default.
   Build it, and say what you built and which defaults you chose.
