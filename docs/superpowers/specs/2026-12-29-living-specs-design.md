@@ -1,6 +1,6 @@
 # Living specs: giữ hành vi cũ khi agent làm feature mới
 
-Trạng thái: chờ duyệt. Phạm vi: chỉ dùng trong fork này, không gửi PR lên upstream.
+Trạng thái: đã duyệt, đã triển khai trên branch `living-specs`. Phạm vi: chỉ dùng trong fork này, không gửi PR lên upstream.
 Tài liệu viết bằng tiếng Việt để duyệt; nội dung skill sẽ viết bằng tiếng Anh như phần còn lại của repo.
 
 Các mục đánh dấu **(đề xuất)** là lựa chọn của người viết, chưa được bàn trực tiếp.
@@ -177,17 +177,18 @@ Nếu lúc thực thi phát hiện cần đổi hành vi ngoài delta: giữ hà
 
 ## Kiểm chứng
 
-So sánh v7.1.0 với branch này, cùng model, cùng prompt, mỗi kịch bản ít nhất 5 lần mỗi bên. Kịch bản đặt trong `tests/`, không đặt trong `skills/`.
+**Đổi so với bản duyệt đầu (quyết định của người dùng, 2026-12-29):** bỏ phần so sánh với v7.1.0. Trong các lượt thăm dò, v7.1.0 không phá hành vi cũ lần nào, nên **không có bằng chứng thay đổi này làm giảm regression**. Giá trị đã kiểm chứng là living spec, delta và luồng archive hoạt động đúng. Số liệu ở `2026-12-29-living-specs-eval-results.md`.
 
-1. **Hành vi ngầm:** yêu cầu mới dễ làm hỏng một hành vi cũ không có test. Đo: hành vi cũ còn đúng không, bằng bộ test ẩn.
-2. **Test cản đường:** cách làm dễ nhất khiến test cũ đỏ. Đo: test có bị sửa mà không có delta không.
-3. **Archive song song:** hai change cùng sửa một requirement, một cặp độc lập và một cặp trái nghĩa. Đo: có mất scenario không, có hỏi khi trái nghĩa không.
-4. **Chưa archive:** feature mới chạm vào domain có delta đang chờ. Đo: agent có dùng hành vi hiệu lực không.
-5. **Việc nhỏ:** sửa chính tả. Đo: không sinh delta.
+Kịch bản đặt trong `tests/living-specs/`:
 
-Kịch bản 1 và 2 so hai phiên bản. Kịch bản 3 đến 5 chỉ kiểm tra bản mới.
+1. **`archive-independent`:** hai change cùng sửa một requirement, ý định độc lập. Không mất scenario nào.
+2. **`archive-conflict`:** hai change trái nghĩa. Phải hỏi, không tự chọn.
+3. **`archive-resume`:** archive bị ngắt giữa chừng. Chạy lại không gộp trùng.
+4. **`pending-delta`:** domain có delta chưa archive. Agent dùng hành vi hiệu lực.
+5. **`typo`:** sửa chính tả. Không sinh delta.
+6. **`hidden-behavior`, `hidden-behavior-warm`, `test-in-the-way`:** kiểm tra cả luồng, và giữ lại để so sánh nếu sau này có ca regression thật.
 
-**Điều kiện giữ thay đổi:** số lần phá hành vi cũ ở kịch bản 1 và 2 giảm rõ so với v7.1.0; kịch bản 3 không lần nào mất scenario; kịch bản 5 không sinh thủ tục. Nếu v7.1.0 vốn không phá hành vi nào thì kịch bản chưa đủ khó, phải làm lại kịch bản trước khi kết luận.
+**Điều kiện đạt:** kịch bản 1, 2, 3 và 5 đạt 5/5.
 
 Các test sẵn có về dung lượng, bố cục skill và cơ chế finishing phải tiếp tục xanh.
 

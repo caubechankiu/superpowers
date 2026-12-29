@@ -103,4 +103,6 @@ the same thing. Record the new location as a MODIFIED entry that changes
 only the `Test:` line.
 
 A requirement you must keep that has no test gets one first: write it, and
-see it pass on the code as it is, before you change that code.
+see it pass on the code as it is, before you change that code. Record it on
+the requirement's `Test:` line: under BASELINE if no spec has the
+requirement yet, otherwise as a MODIFIED entry that changes only that line.
