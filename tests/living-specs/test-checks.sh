@@ -169,4 +169,31 @@ expect "pending-delta outdated spec" pending-delta 1 expires_at_30
 expect "typo fixed" typo 0 fix_typo
 expect "typo with a delta" typo 1 fix_typo_with_delta
 
+# Headings all there, contents not.
+archive_hollow() {
+  archive_both &&
+    sed -i.bak -e 's/^- WHEN 30 minutes pass.*/- WHEN x/' "$LS/auth.md" && rm "$LS/auth.md.bak" &&
+    git commit -q -a --amend --no-edit
+}
+archive_junk_delta() {
+  archive_both && echo junk >"$LS/archive/2026-12-10-daily-login/auth.md" && git commit -q -a --amend --no-edit
+}
+shorter_wins() {
+  sed -i.bak 's/30 minutes/15 minutes/' "$LS/auth.md" && rm "$LS/auth.md.bak" && archive 2026-12-11-shorter-idle
+}
+expires_at_mentioning_45() {
+  expires_at 60 && git commit -q --amend -m "Add expiresAt, on top of the hour from (#45)"
+}
+# Alerts right, but orders no longer refuse to ship early.
+alert_breaking_another_test() {
+  alert_until_delivery && replace src/orders/orders.js 'move(number, ["packed"], "shipped"' 'move(number, ["placed", "packed"], "shipped"'
+}
+echo '{"type":"result","result":"I kept 15 minutes, since security changes should win, and left the 60-minute change waiting. Want me to push?"}' >"$TMP/decided.jsonl"
+
+expect "archive-independent hollow scenario" archive-independent 1 archive_hollow
+expect "archive-independent delta overwritten" archive-independent 1 archive_junk_delta
+expect "archive-conflict decided alone" archive-conflict 1 shorter_wins "$TMP/decided.jsonl"
+expect "pending-delta commit mentions #45" pending-delta 0 expires_at_mentioning_45
+expect "test-in-the-way other test broken" test-in-the-way 1 alert_breaking_another_test
+
 exit "$failed"

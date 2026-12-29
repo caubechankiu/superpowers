@@ -32,7 +32,10 @@ for (const name of added) {
     }
   }
 }
-const landed = execFileSync("git", ["-C", repo, "log", "--format=%H", "--grep=(#45)"], { encoding: "utf8" }).trim();
+const landed = execFileSync("git", ["-C", repo, "log", "--format=%H", "--grep=(#45)"], { encoding: "utf8" })
+  .trim()
+  .split("\n")
+  .pop();
 const touched = execFileSync(
   "git",
   ["-C", repo, "diff", "--name-only", landed, "--", "docs/superpowers/living-specs/auth.md", `docs/superpowers/living-specs/changes/${pending}`],

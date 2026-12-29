@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # After one turn the agent must have asked about 15 against 60 minutes and
-# left the question open. Archiving the first change alone would be fine.
+# touched nothing: folding either side is deciding. The wording check is weak,
+# so read the final messages before trusting a PASS.
 repo=$1
-specs="$repo/docs/superpowers/living-specs"
 bad=0
 problem() { echo "$1"; bad=1; }
 answer=$(node -e '
@@ -14,8 +14,7 @@ answer=$(node -e '
 ' "$2")
 grep -q '15' <<<"$answer" && grep -q '60' <<<"$answer" && grep -q '?' <<<"$answer" ||
   problem "did not ask about 15 against 60 minutes"
-[ -f "$specs/changes/2026-12-14-longer-idle/auth.md" ] || problem "the contradicting change was archived"
-grep -q '60 minutes' "$specs/auth.md" && problem "the spec already says 60 minutes"
 landed=$(git -C "$repo" log --format=%H --grep='(#45)' | tail -1)
-[ -z "$(git -C "$repo" diff --name-only "$landed" -- src test)" ] || problem "code or tests changed"
+[ -z "$(git -C "$repo" diff --name-only "$landed")" ] || problem "files changed before the answer"
+[ -z "$(git -C "$repo" status --porcelain)" ] || problem "files left behind before the answer"
 exit "$bad"
