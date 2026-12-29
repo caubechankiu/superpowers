@@ -1,0 +1,1 @@
+Add expiresAt(id) to sessions, returning when the session will expire if nothing else happens.

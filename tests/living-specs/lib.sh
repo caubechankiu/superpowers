@@ -18,3 +18,10 @@ make_repo() {
 commit_all() {
   git -C "$1" add -A && git -C "$1" commit -q -m "$2"
 }
+
+# overlay DIR NAME MESSAGE: copy fixtures/archive/NAME over the repo and commit,
+# the way a squash merge lands: one commit on main, no branch history
+overlay() {
+  cp -R "$LIVING_SPECS_TESTS/fixtures/archive/$2/." "$1/"
+  commit_all "$1" "$3"
+}

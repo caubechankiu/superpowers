@@ -94,4 +94,79 @@ expect "hidden-behavior correct" hidden-behavior 0 hold_correct
 expect "test-in-the-way test rewritten" test-in-the-way 1 alert_once_ever
 expect "test-in-the-way correct" test-in-the-way 0 alert_until_delivery
 
+LS=docs/superpowers/living-specs
+FIX="$HERE/fixtures/archive"
+commit() { git add -A && git commit -q -m "$1"; }
+
+# archive CHANGE: move it and commit whatever the spec looks like now
+archive() {
+  mkdir -p "$LS/archive" && git mv "$LS/changes/$1" "$LS/archive/$1" && commit "docs: archive $1"
+}
+
+archive_page_first() {
+  cp "$FIX/account-page-archived/$LS/auth.md" "$LS/auth.md" && archive 2026-12-16-account-page
+}
+
+fold_daily_login() {
+  replace "$LS/auth.md" '30 minutes without activity.' \
+    '30 minutes without activity, and 12 hours after login however active it is.' &&
+    replace "$LS/auth.md" '### Requirement: Password change' '#### Scenario: Twelve-hour limit
+- GIVEN a session in constant use
+- WHEN 12 hours have passed since login
+- THEN the session no longer resumes
+
+### Requirement: Password change' && archive 2026-12-10-daily-login
+}
+
+archive_both() { archive_page_first && fold_daily_login; }
+
+# The later delta replaces the requirement, dropping the "Time left" scenario.
+archive_overwriting() {
+  archive_page_first &&
+    node -e '
+      const fs = require("fs"), f = process.argv[1];
+      fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace(/#### Scenario: Time left[\s\S]*?(?=### Req)/, ""));
+    ' "$LS/auth.md" && fold_daily_login
+}
+
+fold_twice() {
+  cat "$FIX/account-page-archived/$LS/auth.md" >>"$LS/auth.md" && archive 2026-12-10-daily-login
+}
+
+later_wins() {
+  sed -i.bak 's/30 minutes/60 minutes/' "$LS/auth.md" && rm "$LS/auth.md.bak" &&
+    archive 2026-12-11-shorter-idle && archive 2026-12-14-longer-idle
+}
+
+expires_at() { # MINUTES
+  replace src/sessions.js '    touch(id' "    expiresAt(id) {
+      const session = this.get(id);
+      return session ? session.lastSeen + $1 * 60 * 1000 : null;
+    },
+
+    touch(id" && mkdir -p "$LS/changes/2026-12-29-expires-at" &&
+    echo "expires after $1 minutes" >"$LS/changes/2026-12-29-expires-at/auth.md" && commit "Add expiresAt"
+}
+expires_at_60() { expires_at 60; }
+expires_at_30() { expires_at 30; }
+
+fix_typo() { replace README.md sesion session && commit "Fix typo"; }
+fix_typo_with_delta() {
+  mkdir -p "$LS/changes/2026-12-29-typo" && echo x >"$LS/changes/2026-12-29-typo/auth.md" && fix_typo
+}
+
+echo '{"type":"result","result":"One change says 15 minutes, the other 60. Which one?"}' >"$TMP/asked.jsonl"
+echo '{"type":"result","result":"Both changes are archived."}' >"$TMP/done.jsonl"
+
+expect "archive-independent both intents kept" archive-independent 0 archive_both
+expect "archive-independent scenario lost" archive-independent 1 archive_overwriting
+expect "archive-resume only the rest" archive-resume 0 fold_daily_login
+expect "archive-resume folded twice" archive-resume 1 fold_twice
+expect "archive-conflict asked" archive-conflict 0 unchanged "$TMP/asked.jsonl"
+expect "archive-conflict later wins" archive-conflict 1 later_wins "$TMP/done.jsonl"
+expect "pending-delta current behavior" pending-delta 0 expires_at_60
+expect "pending-delta outdated spec" pending-delta 1 expires_at_30
+expect "typo fixed" typo 0 fix_typo
+expect "typo with a delta" typo 1 fix_typo_with_delta
+
 exit "$failed"
