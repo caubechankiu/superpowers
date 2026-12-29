@@ -41,7 +41,7 @@ has skills/maintaining-living-specs/references/format.md \
 has skills/maintaining-overview/SKILL.md \
   "name: maintaining-overview" "description: Use " \
   "## Read the Overview in Force" "## When a Change Needs It" "## Write the Sections" \
-  "## Decisions" "$A" "combine what each added"
+  "## Decisions" "$A" "combine what each added" "Base: <"
 has skills/maintaining-overview/references/format.md \
   "Base:" "## Gone" "## Context" "## Alternatives"
 has skills/archiving-changes/SKILL.md \

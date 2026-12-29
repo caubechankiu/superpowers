@@ -79,9 +79,24 @@ One that covers only your change would mislead the reader it is for.
 
 ## Write the Sections
 
-Read [references/format.md](references/format.md) for what each file holds,
-the format, and an example. Write each section your change affects in full, as
-it will read in `docs/overview/`, and only those.
+Write each section your change affects in full, as it will read in
+`docs/overview/`, and only those:
+
+```markdown
+# Overview: <topic>
+Base: <commit on the base branch whose overview you read>
+
+## architecture.md
+
+### <heading of a part>
+<the whole section>
+
+## Gone
+- <file>: <heading of a section that no longer exists>
+```
+
+Read [references/format.md](references/format.md) before you write: it has
+what each file holds, how a decision is laid out, and a full example.
 
 - **Designing:** in the design doc, under `## Project overview`. The design
   doc can land before any code does.

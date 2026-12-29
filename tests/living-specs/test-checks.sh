@@ -214,7 +214,7 @@ ov_first_empty_screens() {
 }
 
 SESSIONS='and logs them out when they stop.'
-LEFT=' Tells people how much time they have left.'
+LEFT=' Tells people how much time they have left before they are logged out for inactivity.'
 TWELVE=' Asks everyone to log in again every 12 hours, however busy they are.'
 drop_login_codes() {
   node -e '
