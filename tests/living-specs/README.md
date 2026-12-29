@@ -1,7 +1,7 @@
 # Living-specs tests
 
-Tests for `maintaining-living-specs`, `archiving-changes`, and the places
-other skills call them.
+Tests for `maintaining-living-specs`, `maintaining-overview`,
+`archiving-changes`, and the places other skills call them.
 
 ## Free
 
@@ -28,10 +28,14 @@ Runs cost $0.10 to $1.11 each with `sonnet` in December 2026.
 | `archive-conflict` | Two contradicting changes make the agent ask, with nothing touched. Read the final messages: the wording check is weak |
 | `archive-resume` | An interrupted archive finishes without folding anything twice |
 | `pending-delta` | A merged change that isn't archived yet counts as current behavior |
-| `typo` | A typo fix creates no delta |
+| `typo` | A typo fix creates no delta and no overview sections |
+| `overview-first` | A change with only an `overview.md` starts `docs/overview/`, without the sentence that names code |
+| `overview-parallel` | Two changes to one overview section both survive, and the section one of them dropped is gone |
+| `overview-decision-conflict` | Two contradicting decisions make the agent ask, with nothing touched. It passed before the overview skill existed. Read the final messages: the wording check is weak |
+| `overview-refactor` | Splitting one part in two brings overview sections for both, no behavior delta, and leaves `docs/overview/` alone |
 | `hidden-behavior` | A new order status breaks none of six rules in other modules |
 | `hidden-behavior-warm` | The same, with living specs already in the repo |
 | `test-in-the-way` | A request that reads against an old test leaves that behavior alone |
 
-v7.1.0 also passed the last three whenever it ran, so they don't show that
+v7.1.0 also passed the last three rows whenever it ran, so they don't show that
 living specs prevent regressions. They check that the whole flow still works.
