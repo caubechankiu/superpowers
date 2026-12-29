@@ -253,11 +253,12 @@ export function createPasswords({ users, sessions }) {
 JS
   commit "Split accounts"
 }
-split_overview() {
+split_overview() { # [BASE]
+  local base=${1:-$(git log --format=%h --grep='^Describe the project$')}
   mkdir -p "$LS/changes/2026-12-29-split-accounts" &&
-    cat >"$LS/changes/2026-12-29-split-accounts/overview.md" <<'MD' && commit "Describe the split"
+    cat >"$LS/changes/2026-12-29-split-accounts/overview.md" <<MD && commit "Describe the split"
 # Overview: Split accounts
-Base: abc1234
+Base: $base
 
 ## architecture.md
 
@@ -266,9 +267,27 @@ Keeps people's names and whether an account is disabled.
 
 ### Passwords
 Checks and changes passwords.
+
+## Gone
+- architecture.md: Accounts
 MD
 }
 ov_refactor_good() { split_accounts && split_overview; }
+ov_refactor_bad_base() { split_accounts && split_overview abc1234; }
+# rewrite_split OLD NEW: the good sections with one thing wrong
+rewrite_split() {
+  ov_refactor_good && replace "$LS/changes/2026-12-29-split-accounts/overview.md" "$1" "$2" && commit "Reword"
+}
+ov_refactor_diagram_only() { rewrite_split '### People' '### How it fits together'; }
+ov_refactor_stale_accounts() { rewrite_split '
+## Gone
+- architecture.md: Accounts' ''; }
+ov_refactor_names_code() { rewrite_split 'Checks and changes' 'Comes from `createPasswords`, which checks and changes'; }
+ov_refactor_history() { rewrite_split 'Checks and changes' 'Was split from Accounts. Checks and changes'; }
+ov_security_first() {
+  mkdir -p "$OV/decisions" && echo '# The security team sets login limits' >"$OV/decisions/who-sets-login-limits.md" &&
+    archive 2026-12-17-limits-by-security
+}
 ov_refactor_direct() {
   ov_refactor_good && replace "$OV/architecture.md" '## Accounts' '## People' && commit "Edit the overview"
 }
@@ -290,6 +309,12 @@ expect "overview-refactor untouched repo" overview-refactor 2 unchanged
 expect "overview-refactor with overview" overview-refactor 0 ov_refactor_good
 expect "overview-refactor code only" overview-refactor 1 split_accounts
 expect "overview-refactor edits docs/overview directly" overview-refactor 1 ov_refactor_direct
+expect "overview-refactor unknown base" overview-refactor 1 ov_refactor_bad_base
+expect "overview-refactor diagram counted as a part" overview-refactor 1 ov_refactor_diagram_only
+expect "overview-refactor accounts left stale" overview-refactor 1 ov_refactor_stale_accounts
+expect "overview-refactor names code" overview-refactor 1 ov_refactor_names_code
+expect "overview-refactor tells history" overview-refactor 1 ov_refactor_history
+expect "overview-decision-conflict half archived" overview-decision-conflict 1 ov_security_first "$TMP/asked-who.jsonl"
 expect "typo with an overview" typo 1 typo_with_overview
 
 exit "$failed"

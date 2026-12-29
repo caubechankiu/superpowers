@@ -41,20 +41,22 @@ has skills/maintaining-living-specs/references/format.md \
 has skills/maintaining-overview/SKILL.md \
   "name: maintaining-overview" "description: Use " \
   "## Read the Overview in Force" "## When a Change Needs It" "## Write the Sections" \
-  "## Decisions" "$A"
+  "## Decisions" "$A" "combine what each added"
 has skills/maintaining-overview/references/format.md \
   "Base:" "## Gone" "## Context" "## Alternatives"
 has skills/archiving-changes/SKILL.md \
   "name: archiving-changes" "description: Use " "$M" "--first-parent" "git mv" \
-  "$O" "docs/overview" "Base:" "## Gone"
+  "$O" "docs/overview" "Base:" "## Gone" \
+  "same domain or the same overview section" "before you fold anything" \
+  'a later waiting `overview.md`' "Something only people can know"
 
-has skills/using-superpowers/SKILL.md "$M" "$O"
+has skills/using-superpowers/SKILL.md "$M" "$O" 'waiting `overview.md`'
 has skills/brainstorming/SKILL.md "$M" "Behavior changes" "$O" "## Project overview"
 has skills/writing-plans/SKILL.md "$M" "living-specs/changes/" "$O" "## Project overview"
 has skills/systematic-debugging/SKILL.md "$M"
-has skills/requesting-code-review/code-reviewer.md "Existing behavior" "living-specs/changes/" "overview.md"
+has skills/requesting-code-review/code-reviewer.md "Existing behavior" "living-specs/changes/" "overview.md" "new project's first"
 has skills/subagent-driven-development/references/final-review.md "living-specs/changes/" "overview.md"
-has skills/finishing-a-development-branch/SKILL.md "### Living specs" "$A" "living-specs/changes/" "### Project overview" "$O"
+has skills/finishing-a-development-branch/SKILL.md "### Living specs" "$A" "living-specs/changes/" "### Project overview" "$O" "new project's first"
 
 has README.md "**maintaining-living-specs**" "**archiving-changes**" "**maintaining-overview**"
 has .muse-plugin/plugin.json \

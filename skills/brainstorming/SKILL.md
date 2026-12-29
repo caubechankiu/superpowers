@@ -64,7 +64,7 @@ already decided.
 When the change touches software that already exists, use
 superpowers:maintaining-living-specs to learn the behavior already in
 force. If merged changes are waiting to be archived, mention it in one
-line. In a repo with `docs/overview/`, read the project overview too
+line. In a repo with `docs/overview/` or a waiting `overview.md`, read the project overview too
 (superpowers:maintaining-overview).
 
 ## Your First Message

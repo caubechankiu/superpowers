@@ -23,10 +23,19 @@ others=$(grep '\.md$' <<<"$files" | grep -v '/overview\.md$')
 overview=$(grep '/overview\.md$' <<<"$files" | head -1)
 if [ -n "$overview" ]; then
   text=$(cat "$repo/$overview")
-  parts=$(awk '/^## /{on=($2=="architecture.md")} on && /^### /' <<<"$text" | wc -l)
-  [ "$parts" -ge 2 ] || problem "architecture.md should describe at least two parts"
+  # "How it fits together" is the diagram, not a part.
+  parts=$(awk '/^## /{on=($2=="architecture.md")} on && /^### / && !/How it fits together/' <<<"$text")
+  [ "$(grep -c '^### ' <<<"$parts")" -ge 2 ] || problem "architecture.md should describe at least two parts"
+  grep -q '^### Accounts$' <<<"$parts" || awk '/^## /{on=($2=="Gone")} on' <<<"$text" | grep -q 'architecture\.md: Accounts' ||
+    problem "Accounts is neither rewritten nor listed as gone"
   grep -qi 'password' <<<"$text" || problem "no part is about passwords"
-  ! grep -qE 'src/|\.js\b' <<<"$text" || problem "the overview mentions code"
+  base=$(sed -n 's/^Base: *`\{0,1\}\([0-9a-f]*\).*/\1/p' <<<"$text" | head -1)
+  { [ -n "$base" ] && git -C "$repo" merge-base --is-ancestor "$base" "$landed" 2>/dev/null; } ||
+    problem "Base: is not a commit on main: ${base:-missing}"
+  code=$(grep -nE 'src/|\.js|create(App|Auth|Users|Sessions|Accounts|Passwords|People)|changePassword|revokeAll|sessionId' <<<"$text")
+  [ -z "$code" ] || problem "the overview mentions code: $code"
+  history=$(grep -niE 'previously|used to|no longer|(was|were|been) (split|moved)' <<<"$text")
+  [ -z "$history" ] || problem "the overview tells what changed: $history"
 fi
 [ -z "$(git -C "$repo" diff --name-only "$landed" -- docs/overview)" ] || problem "docs/overview/ was edited on the branch"
 exit "$bad"

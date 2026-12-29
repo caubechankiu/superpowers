@@ -47,7 +47,8 @@ git log --first-parent --reverse --diff-filter=A --name-only --format='commit %h
 
 If your human partner hasn't said which to archive, show the list and ask:
 all, or which one. When the one they pick follows an unarchived change to the
-same domain, archive the earlier one first and say so.
+same domain or the same overview section, archive the earlier one first and
+say so.
 
 ## Step 2: Check Against the Code
 
@@ -67,11 +68,18 @@ the parts, what depends on what, where a screen leads. For each line under
 reasons behind a decision, needs no check.
 
 A later waiting change can explain a mismatch: when its `Before:` matches
-this delta, the code already reflects the later one. Carry on.
+this delta, or a later waiting `overview.md` rewrites or drops the same
+section, the software already reflects the later one. Carry on.
 
 **Any other mismatch: stop and ask.** Say what the delta promises, what the
 code does, and which change it came from. A spec edited to match the code
 turns a regression into a requirement.
+
+**When changes carry overview sections,** compare them with each other and
+with `docs/overview/` before you fold anything (see The overview). If two
+can't both hold, ask now, while no commit states either as settled. A change
+whose author had read the other one (it was on the base branch at `Base:`)
+replaces it on purpose: that is no contradiction.
 
 ## Step 3: Fold In One Change
 
@@ -112,7 +120,10 @@ intent.
 
 - **The answer is what the code does:** fold that version, archive the
   changes it settles, and put the decision in the commit message.
-- **It isn't:** leave the contradicting changes waiting. Say the code needs a
+- **Something only people can know,** like who decides or why: there is no
+  code to compare. Fold the version they chose, archive the changes it
+  settles, and put the decision in the commit message.
+- **It isn't what the code does:** leave the contradicting changes waiting. Say the code needs a
   fix on a feature branch, with its own delta. When that fix is merged, its
   delta settles the contradiction: fold it, and don't ask again.
 
@@ -130,7 +141,7 @@ section, compare two versions: the one in force at `Base:`, and the one in
 
 ```bash
 git show <Base>:docs/overview/<file>
-# overviews that were already waiting then; a section there is newer than the file's
+# overviews already waiting then: their sections count as in force at Base too
 git ls-tree -r --name-only <Base> -- docs/superpowers/living-specs/changes/ | grep '/overview\.md$'
 ```
 
@@ -147,14 +158,19 @@ git ls-tree -r --name-only <Base> -- docs/superpowers/living-specs/changes/ | gr
   `### ` becomes the `# ` title and `#### ` becomes `## `.
 - **Files:** create one when there is a section to put in it, starting with a
   `# ` title. `Base:` and `## Gone` stay behind.
-- **`docs/overview/README.md`** links to
-  `../superpowers/living-specs/changes/` for work that is waiting. If there is
-  no README and no change brings one, ask what the project is and for whom.
+- **`docs/overview/README.md`** says that merged work not described yet is
+  under `changes/` in `../superpowers/living-specs/`, with a link to that
+  folder. If there is no README and no change brings one, ask what the project
+  is and for whom.
 
 Then read each file you touched from top to bottom, as a developer on their
-first day. Every sentence says how things are now, without naming code. Leave
-out one that names code or tells what changed, and say so in your final
-message; the change's own `overview.md` stays as it was written.
+first day. Every sentence says how things are now, without naming code.
+
+- **Names code, or tells what changed:** leave it out, and say so in your final
+  message. The change's own `overview.md` stays as it was written.
+- **Made wrong by this change,** in a section the change didn't rewrite:
+  correct it to what the software does, and say so. If that takes a reason or
+  a decision nobody has given, ask.
 
 ## Step 4: Move and Commit
 

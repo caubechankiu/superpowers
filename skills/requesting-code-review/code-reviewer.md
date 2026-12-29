@@ -98,13 +98,14 @@ Subagent (general-purpose):
     The first two are Important at least.
 
     **Project overview** (only if the repo has `docs/overview/`, or the branch
-    has an `overview.md` under `docs/superpowers/living-specs/changes/`):
+    has an `overview.md` under `docs/superpowers/living-specs/changes/`, or
+    this is a new project's first change):
     - Does the change leave a sentence in the overview wrong, or a new
       feature, screen, part, or dependency undescribed, with no `overview.md`
       that covers it?
     - Does that `overview.md` match what was built? Does it describe only how
       things are now, without paths, class names, commands, or routes?
-    - Was `docs/overview/` edited directly?
+    - Was `docs/overview/` edited in a commit that doesn't archive a change?
     Each is Important.
 
     **Production readiness:**

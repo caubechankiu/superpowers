@@ -48,8 +48,9 @@ the code.
 
 Overview in force = `docs/overview/`, with each section replaced by its newest
 version in any `changes/*/overview.md` on the base branch, in the order they
-were merged. superpowers:archiving-changes has the command that lists them in
-merge order.
+were merged. When two waiting versions of a section were written from the same
+earlier one, neither saw the other: combine what each added.
+superpowers:archiving-changes has the command that lists them in merge order.
 
 Read it before you design: it tells you what your change touches.
 
@@ -69,8 +70,8 @@ wrong, or is something missing that a new developer needs?
 
 No means nothing to write here. Go do the work.
 
-**A new project** starts its overview with its first change: include the
-sections of `README.md`.
+**A new project** (the base branch has no software yet) starts its overview
+with its first change: include the sections of `README.md`.
 
 **A project that already has software, but no `docs/overview/` and no waiting
 `overview.md`:** write nothing unless your human partner asks for an overview.

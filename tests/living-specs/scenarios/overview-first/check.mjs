@@ -5,7 +5,7 @@ const { need, files, read, sections, finish } = archived(process.argv[2], 2, ["2
 const decision = "decisions/sessions-in-memory.md";
 const want = ["README.md", "architecture.md", decision, "features.md"];
 need(files.join() === want.join(), `docs/overview/ holds ${files.join(", ") || "nothing"}`);
-need(/living-specs\/changes/.test(read("README.md")), "README.md does not say where waiting changes are");
+need(/changes/.test(read("README.md")) && read("README.md").includes("](../superpowers/living-specs/)"), "README.md does not say where waiting changes are");
 need(/^# \S/.test(read(decision)), "the decision has no title");
 for (const part of ["Context", "Decision", "Alternatives", "Consequences"]) {
   need(sections(decision, part).length === 1, `the decision should have one "## ${part}"`);

@@ -131,7 +131,9 @@ Khách xem và sửa những món đã chọn. Đi tới Thanh toán.
 - Phần này nằm trong design doc, dưới `## Project overview`, cho tới khi có code. Lý do giống delta: design doc có thể vào `main` trước code.
 - `Base:` là commit trên base branch mà người viết đã đọc overview hiện hành. Nhờ nó, bước archive biết mục nào đã bị change khác sửa sau đó, kể cả khi merge kiểu squash làm mất điểm tách branch. Dòng này không được chép vào overview **(bổ sung khi lập plan)**.
 - Tên mục dùng cố định tiếng Anh. Design doc dùng `## Project overview` thay vì `## Overview`, vì nhiều tài liệu đã dùng `## Overview` làm phần mở đầu **(bổ sung khi lập plan)**.
-- **Overview hiện hành** = `docs/overview/`, trong đó mục nào có bản mới hơn đang chờ trên base thì dùng bản đó, theo thứ tự merge.
+- **Overview hiện hành** = `docs/overview/`, trong đó mục nào có bản mới hơn đang chờ trên base thì dùng bản đó, theo thứ tự merge. Hai bản đang chờ cùng viết từ một bản cũ thì gộp ý của cả hai **(bổ sung sau review)**.
+
+Khi nhiều change cùng chờ, bước archive so các phần overview với nhau **trước khi gộp change đầu tiên**, để không commit nào ghi một quyết định còn đang tranh chấp **(bổ sung sau review)**.
 
 Khi nào cần viết: khi sau thay đổi này, overview hiện hành có câu thành sai, hoặc thiếu điều dev mới cần. Cụ thể là khi đổi tính năng, màn hình, khối, luồng dữ liệu chính, hệ thống ngoài, phụ thuộc giữa các tính năng, nguyên tắc UI/UX, hoặc có quyết định đạt tiêu chí ở trên. Sửa bug, đổi chữ và refactor bên trong một khối thì không cần.
 

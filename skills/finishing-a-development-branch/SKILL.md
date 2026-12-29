@@ -57,7 +57,8 @@ something the approved delta doesn't say, stop and ask which is right.
 
 If the design doc has a `## Project overview` section, or the repo has
 `docs/overview/` or an `overview.md` under
-`docs/superpowers/living-specs/changes/`, use
+`docs/superpowers/living-specs/changes/`, or this is a new project's first
+change (the base branch has no software yet), use
 superpowers:maintaining-overview to check before Step 2:
 
 - If the branch makes the overview wrong or incomplete, its `overview.md` is
