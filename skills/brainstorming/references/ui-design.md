@@ -107,9 +107,10 @@ the project decides on top of it:
   none.
 - **One sample screen** with that theme.
 
-Take token names and default values from the installed code or the official
-docs for that version. If you can't reach either, say on the page that they
-are from memory.
+Look up token names and default values before you write the page: in the
+installed code, or else in the official docs or registry for that version,
+which you can fetch. Say on the page where they came from. When a fetch
+failed, write them from memory and say that instead.
 
 A static page can't run React or Vue components, so it imitates them: say so
 on the page. The theme follows the page; the components' structure and behavior

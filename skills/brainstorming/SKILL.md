@@ -222,9 +222,9 @@ sketch it in text, in a code block:
 
 When the change adds a screen, or changes a screen's layout or the look
 screens share, read `references/ui-design.md` in this directory before
-you sketch. It says what a wireframe has to show, and when the look is
-settled in a design system page: one static HTML file they open in a
-browser.
+the first message that describes it, even your first one. It says what a
+wireframe has to show, and when the look is settled in a design system
+page: one static HTML file they open in a browser.
 
 **Spike to feel things out.** Agentic work is waterfall, but very, very
 fast. A quick throwaway build is often the cheapest way to learn what
