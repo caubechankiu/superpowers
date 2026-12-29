@@ -59,9 +59,10 @@ unchanged.
 | A screen made of parts the project already has | No |
 | Another stock component of the framework in use, unrestyled | No |
 | A small change to an old UI with no clear system | No: match what is there |
-| Your human partner gave the exact value ("make the button cornflower blue") | No |
+| A change to a look the project has, to an exact value your human partner gave ("make the button cornflower blue") | No |
 
-A change that needs a page is at least a small change with a design doc,
+A one-file tool you build without a design needs neither wireframe nor page.
+Any other change that needs a page is at least a small change with a design doc,
 even when its diff would fit in a message.
 
 ## The Design System Page
@@ -132,5 +133,5 @@ They approve the design doc and the page before the plan. If they approved the
 design before the page existed, that didn't cover the page: show it, and get
 their yes before superpowers:writing-plans.
 
-If they told you to skip the questions or just build it, write no page, and
-name the look you chose in one line.
+If they told you to skip the questions or just build it, write a page only
+if they ask for one, and name the look you chose in one line.

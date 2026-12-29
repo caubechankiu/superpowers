@@ -74,10 +74,11 @@ superpowers:maintaining-overview and put its results in the plan:
 
 When the spec has wireframes or links a design system page:
 
-- **Global Constraints** links the page and says that token names and values
-  come from it, and that its markup and component CSS are not copied into the
-  product. With a UI framework, the theme comes from the page and the
-  components come from the framework.
+- **If there is a page, Global Constraints** links it and says that new and
+  changed tokens take their names and values from it, that every other token
+  stays as it is in the code, and that the page's markup and component CSS are
+  not copied into the product. With a UI framework, the theme comes from the
+  page and the components come from the framework.
 - **Each task that builds a screen** carries that screen's wireframes from the
   spec, character for character, with every state they show.
 

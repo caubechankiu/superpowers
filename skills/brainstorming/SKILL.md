@@ -106,7 +106,8 @@ Move the work forward, with one of these:
   sensible way: end with the short design itself (the approach, a line on
   why the others don't fit, and the design in a few lines) and ask them
   to approve it. Their approval covers the approach and the design: write
-  the short design doc as approved and go on to the plan.
+  the short design doc as approved and go on to the plan. If the design
+  needs a design system page, show that first and get their yes to it.
   Specs are often incomplete, so confirm before you build on one.
 - **They haven't:** if there's a project to read, what you find usually
   turns a loose request into specific decisions: say what you found and
@@ -134,7 +135,8 @@ brainstorming:
   out. Then "If that
   sounds right, say so and I'll run with it." If they say so, that's
   their approval of the approach and the design: write the short design
-  doc as you stated it and go on to the plan. If they tell you instead
+  doc as you stated it and go on to the plan. If the design needs a design
+  system page, show that first and get their yes to it. If they tell you instead
   to skip the questions or just build it, this skill is done: state any
   significant how-it-gets-made choice (platform, language, medium) in
   one plain line, then do what they asked through the normal workflow.
