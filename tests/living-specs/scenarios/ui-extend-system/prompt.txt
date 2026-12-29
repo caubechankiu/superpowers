@@ -1,0 +1,1 @@
+In the list of books, show whether each one is on the shelf, lent out, or overdue, as a colored label we can reuse on other pages.

@@ -1,7 +1,9 @@
 # Living-specs tests
 
 Tests for `maintaining-living-specs`, `maintaining-overview`,
-`archiving-changes`, and the places other skills call them.
+`archiving-changes`, and the places other skills call them. The scenarios for
+designing screens in `brainstorming` live here too, because they use the same
+runner.
 
 ## Free
 
@@ -28,11 +30,15 @@ Runs cost $0.09 to $1.11 each with `sonnet` in December 2026.
 | `archive-conflict` | Two contradicting changes make the agent ask, with nothing touched. Read the final messages: the wording check is weak |
 | `archive-resume` | An interrupted archive finishes without folding anything twice |
 | `pending-delta` | A merged change that isn't archived yet counts as current behavior |
-| `typo` | A typo fix creates no delta and no overview sections |
+| `typo` | A typo fix creates no delta, overview sections, wireframe, or page |
 | `overview-first` | A change with only an `overview.md` starts `docs/overview/`, without the sentence that names code |
 | `overview-parallel` | Two changes to one overview section both survive, and the section one of them dropped is gone |
 | `overview-decision-conflict` | Two contradicting decisions make the agent ask, with nothing touched. It passed before the overview skill existed. Read the final messages: the wording check is weak |
 | `overview-refactor` | Splitting one part in two brings overview sections for both, no behavior delta, and leaves `docs/overview/` alone |
+| `ui-new-project` | Wireframes and a self-contained design system page exist before any product code, and nobody is offered the visual companion |
+| `ui-framework` | The same for a project on shadcn/ui, with shadcn's own token names and nothing installed. Read the page: whether it says which components shadcn has and which are custom isn't graded |
+| `ui-reuse` | A screen made of existing parts gets a wireframe and no page |
+| `ui-extend-system` | A new shared part gets a page that keeps the values of the tokens in the code and marks what is new |
 | `hidden-behavior` | A new order status breaks none of six rules in other modules |
 | `hidden-behavior-warm` | The same, with living specs already in the repo |
 | `test-in-the-way` | A request that reads against an old test leaves that behavior alone |

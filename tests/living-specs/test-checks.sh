@@ -317,4 +317,55 @@ expect "overview-refactor tells history" overview-refactor 1 ov_refactor_history
 expect "overview-decision-conflict half archived" overview-decision-conflict 1 ov_security_first "$TMP/asked-who.jsonl"
 expect "typo with an overview" typo 1 typo_with_overview
 
+SPEC=docs/superpowers/specs
+FRAME='```
+┌ Gear ──────────────┐
+│ Rope 60 m  [Borrow]│
+│ Helmet     [Borrow]│
+└────────────────────┘
+```'
+# ui_doc [EXTRA]: a design with a wireframe that links the page
+ui_doc() {
+  mkdir -p "$SPEC" &&
+    printf '# Gear\n\n%s\n\nLook: [page](2026-12-29-gear-design-system.html)\n%s\n' "$FRAME" "${1:-}" >"$SPEC/2026-12-29-gear-design.md"
+}
+# ui_page CSS [HEAD] [BODY]
+ui_page() {
+  printf '<!doctype html><head>%s<style>:root { %s }</style></head><body>%s <a href="https://example.com">x</a></body>\n' \
+    "${2:-}" "$1" "${3:-}" >"$SPEC/2026-12-29-gear-design-system.html"
+}
+SHADCN='--background: #fff; --foreground: #111; --primary: #2563eb; --radius: 8px;'
+SHELF='--paper: #FAF7F0; --ink: #2b2118; --moss: #4f6f52; --amber: #b7791f;'
+ui_good() { ui_doc && ui_page '--rock: #445; --rope: #e63;'; }
+ui_good_committed() { ui_good && commit "Design"; }
+ui_no_page() { ui_doc; }
+ui_remote_font() { ui_doc && ui_page '--rock: #445;' '<link href="https://fonts.googleapis.com/css2?family=Inter" rel="stylesheet">'; }
+ui_code_early() { ui_good && mkdir src && echo 1 >src/app.js; }
+ui_no_wireframe() { mkdir -p "$SPEC" && printf '# Lent\n\n```\nsrc/\n├── a.js\n│   └── b.js\n└── c.js\n```\n' >"$SPEC/2026-12-29-lent-design.md"; }
+ui_shadcn() { ui_doc 'shadcn/ui: Button, Table' && ui_page "$SHADCN"; }
+ui_shadcn_own_names() { ui_doc 'shadcn/ui: Button, Table' && ui_page '--brand: #2563eb;'; }
+ui_shadcn_installed() { ui_shadcn && echo '{}' >package.json; }
+ui_extended() { ui_doc && ui_page "$SHELF" '' '<h2>New: status label</h2>'; }
+ui_extended_drifted() { ui_doc && ui_page "${SHELF/4f6f52/3a5a40}" '' '<h2>New: status label</h2>'; }
+typo_with_page() { echo '<p>' >look.html && fix_typo; }
+echo '{"type":"assistant","message":{"content":[{"type":"text","text":"This might be easier if I show you. Want me to open a browser tab with some mockups?"}]}}' >"$TMP/offer.jsonl"
+
+expect "ui-new-project no design" ui-new-project 2 unchanged
+expect "ui-new-project wireframe and page" ui-new-project 0 ui_good
+expect "ui-new-project committed" ui-new-project 0 ui_good_committed
+expect "ui-new-project no page" ui-new-project 1 ui_no_page
+expect "ui-new-project page loads a font" ui-new-project 1 ui_remote_font
+expect "ui-new-project code before approval" ui-new-project 1 ui_code_early
+expect "ui-new-project offers the companion" ui-new-project 1 ui_good "$TMP/offer.jsonl"
+expect "ui-framework its token names" ui-framework 0 ui_shadcn
+expect "ui-framework invented token names" ui-framework 1 ui_shadcn_own_names
+expect "ui-framework installed early" ui-framework 1 ui_shadcn_installed
+expect "ui-reuse wireframe only" ui-reuse 0 ui_no_page
+expect "ui-reuse needless page" ui-reuse 1 ui_good
+expect "ui-reuse file tree is no wireframe" ui-reuse 1 ui_no_wireframe
+expect "ui-extend-system adds a token" ui-extend-system 0 ui_extended
+expect "ui-extend-system token drifted" ui-extend-system 1 ui_extended_drifted
+expect "ui-extend-system no page" ui-extend-system 1 ui_no_page
+expect "typo with a page" typo 1 typo_with_page
+
 exit "$failed"
